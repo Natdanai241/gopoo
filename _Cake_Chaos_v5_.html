@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>เค้กป่วน ก๊วนเตาอบ — Cake Chaos!</title>
+<meta name="description" content="เค้กป่วน ก๊วนเตาอบ เกมการ์ดปาร์ตี้ 2–6 คน สะสมวัตถุดิบให้ครบ 5 หมวดแล้วอบเค้กสุดพิสดาร เล่นกับบอทหรือออนไลน์กับเพื่อน">
+<meta name="theme-color" content="#ffe2cc">
+<script>
+window.__CC_BOOT={errs:[]};
+window.onerror=function(msg,src,line){try{window.__CC_BOOT.errs.push(String(msg)+(line?' (บรรทัด '+line+')':''));var b=document.getElementById('bootWarn');if(b){b.className='show';var d=document.getElementById('bootErr');if(d){d.style.display='block';d.textContent=window.__CC_BOOT.errs.join('\n')}}}catch(e){}};
+</script>
+<style>
+:root{--ink:#3b2318;--cream:#fff8ee;--pink:#ff6f91;--sun:#ffd35c;--mint:#4fd1ac;--sky:#5b9df0;--red:#e8445a;--wood:#c07f50;--cw:70px;
+--fh:'Mitr','Mali',system-ui,-apple-system,'Segoe UI',Tahoma,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;
+--fb:'Mali','Mitr',system-ui,-apple-system,'Segoe UI',Tahoma,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;
+--soft:0 14px 30px rgba(59,35,24,.18)}
+@supports (width:clamp(1px,1vw,2px)){:root{--cw:clamp(56px,16.5vw,80px)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:var(--fb);color:var(--ink);background:#ffeedd;-webkit-user-select:none;user-select:none}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;pointer-events:none;background:radial-gradient(900px 520px at 0% -10%,#fff6d6 0,rgba(255,246,214,0) 60%),radial-gradient(800px 560px at 110% 0%,#ffd6e3 0,rgba(255,214,227,0) 55%),radial-gradient(900px 700px at 50% 115%,#ffd9b8 0,rgba(255,217,184,0) 60%)}
+body::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;z-index:0;pointer-events:none;background-image:repeating-linear-gradient(0deg,rgba(255,111,145,.10) 0 26px,transparent 26px 52px),repeating-linear-gradient(90deg,rgba(255,111,145,.10) 0 26px,transparent 26px 52px)}
+input{-webkit-user-select:text;user-select:text}
+h1,h2,h3,h4{font-family:var(--fh)}
+button{font-family:inherit;color:inherit}
+a{color:#c2185b}
+#bootWarn{position:fixed;left:10px;right:10px;bottom:10px;z-index:9999;opacity:0;visibility:hidden;animation:bootShow .3s 3.5s forwards}
+#bootWarn.show{opacity:1;visibility:visible;animation:none}
+#bootWarn .bw{max-width:520px;margin:0 auto;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink);padding:12px 14px;font-size:14px;line-height:1.5}
+#bootWarn .bwt{font-size:18px;font-weight:700;margin-bottom:4px}
+#bootWarn ol{margin:6px 0 0;padding-left:20px}
+#bootErr{display:none;background:#ffe0e4;border-radius:10px;padding:6px;font-size:12px;white-space:pre-wrap;margin:8px 0 0}
+@keyframes bootShow{to{opacity:1;visibility:visible}}
+.screen{position:fixed;top:0;left:0;right:0;bottom:0;display:none;flex-direction:column;z-index:2}
+.screen.active{display:flex}
+.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}
+.wrap{margin:auto;width:100%;max-width:440px;display:flex;flex-direction:column}
+.wrap>*+*{margin-top:14px}
+.center{text-align:center}
+/* ===== กันสาดร้านขนม ===== */
+.awning{flex:none;position:relative;height:40px;margin:-14px -14px 16px;padding-top:env(safe-area-inset-top);background:repeating-linear-gradient(90deg,#ff6f91 0 34px,#fff8ee 34px 68px);border-bottom:3px solid var(--ink);box-shadow:0 4px 0 rgba(59,35,24,.12)}
+.awning::after{content:'';position:absolute;left:0;right:0;bottom:-15px;height:14px;background:radial-gradient(circle at 17px 0,#ff6f91 0 15px,transparent 16px) 0 0/68px 14px repeat-x,radial-gradient(circle at 51px 0,#fff8ee 0 15px,transparent 16px) 0 0/68px 14px repeat-x}
+/* ===== ปุ่ม ===== */
+.btn{--bg:var(--sun);--fg:var(--ink);position:relative;overflow:hidden;border:3px solid var(--ink);border-radius:16px;padding:11px 18px;background:var(--bg);color:var(--fg);box-shadow:0 5px 0 var(--ink),0 10px 18px rgba(59,35,24,.15);font:600 17px/1.2 var(--fh);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform .08s,box-shadow .08s,filter .15s;touch-action:manipulation}
+.btn::before{content:'';position:absolute;left:8px;right:8px;top:3px;height:40%;border-radius:10px;background:linear-gradient(rgba(255,255,255,.65),rgba(255,255,255,0));pointer-events:none}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{opacity:.45;filter:grayscale(.7);cursor:default;transform:none;box-shadow:0 5px 0 var(--ink)}
+.btn.pink{--bg:linear-gradient(180deg,#ff94ad,#ff5c84);--fg:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.btn.mint{--bg:linear-gradient(180deg,#78e6c6,#34bf98)}
+.btn.sky{--bg:linear-gradient(180deg,#80b8ff,#4a88e6);--fg:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.btn.white{--bg:linear-gradient(180deg,#fff,#fff0e2)}
+.btn.red{--bg:linear-gradient(180deg,#ff7584,#e23a50);--fg:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:13px;box-shadow:0 3px 0 var(--ink)}
+.btn.sm:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn.big{font-size:20px;padding:14px 20px}
+.btn.wide{width:100%}
+.pulse{animation:pulse 1s infinite}
+.ibtn{width:38px;height:38px;flex:none;border:2.5px solid var(--ink);border-radius:13px;background:#fff;box-shadow:0 3px 0 var(--ink);font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;touch-action:manipulation}
+.ibtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.ibtn.off{opacity:.4}
+/* ===== แผง/ฟอร์ม ===== */
+.panel{background:rgba(255,248,238,.97);border:3px solid var(--ink);border-radius:28px;box-shadow:0 6px 0 var(--ink),var(--soft);padding:18px;position:relative}
+.panel::before{content:'';position:absolute;left:18px;right:18px;top:-3px;height:8px;border-radius:0 0 8px 8px;background:repeating-linear-gradient(90deg,var(--pink) 0 14px,var(--sun) 14px 28px,var(--mint) 28px 42px,var(--sky) 42px 56px);opacity:.9}
+.inp{font:inherit;font-size:18px;border:3px solid var(--ink);border-radius:15px;padding:11px 13px;width:100%;background:#fff;color:var(--ink);outline:none;box-shadow:inset 0 3px 0 rgba(59,35,24,.08)}
+.inp:focus{box-shadow:0 0 0 4px rgba(255,211,92,.6)}
+.code-inp{text-transform:uppercase;letter-spacing:10px;text-align:center;font:600 28px var(--fh)}
+label.lb{display:block;font-weight:700;margin:12px 0 6px;font-size:15px}
+.seg{display:flex;background:rgba(59,35,24,.07);padding:4px;border-radius:16px}
+.seg button{flex:1;margin-left:4px;border:2.5px solid transparent;border-radius:12px;background:transparent;padding:8px 0;font-size:15px;font-weight:700;cursor:pointer;transition:all .12s;touch-action:manipulation}
+.seg button:first-child{margin-left:0}
+.seg button.on{background:var(--pink);color:#fff;border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.note{font-size:12.5px;opacity:.8;line-height:1.55}
+.subhead{display:flex;align-items:center;margin-bottom:4px}
+.subhead h2{margin:0 0 0 10px;font-size:23px}
+.tabs{display:flex;margin:14px 0 6px;background:rgba(59,35,24,.07);padding:5px;border-radius:18px}
+.tabs button{flex:1;border:2.5px solid transparent;border-radius:14px;padding:9px;font-weight:700;font-size:15px;background:transparent;cursor:pointer}
+.tabs button.on{background:#fff;border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+/* ===== หน้าแรก ===== */
+.hero{text-align:center}
+.stage{position:relative;height:236px;max-width:400px;margin:0 auto}
+.stage .glow{position:absolute;left:50%;top:56%;width:330px;height:330px;margin:-165px 0 0 -165px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.7) 0 12deg,rgba(255,255,255,0) 12deg 24deg);animation:spin 30s linear infinite;-webkit-mask:radial-gradient(circle,#000 25%,transparent 68%);mask:radial-gradient(circle,#000 25%,transparent 68%);pointer-events:none}
+.stage .floor{position:absolute;left:6%;right:6%;bottom:0;height:40px;border-radius:14px;background:linear-gradient(180deg,#e3a978,#c07f50);border:3px solid var(--ink);box-shadow:inset 0 5px 0 rgba(255,255,255,.35),0 6px 0 rgba(59,35,24,.18)}
+.stage .floor::after{content:'';position:absolute;left:10px;right:10px;top:12px;height:3px;border-radius:3px;background:rgba(59,35,24,.18);box-shadow:0 9px 0 rgba(59,35,24,.12)}
+.stage .h-oven{position:absolute;right:8%;bottom:22px;width:110px;height:122px;z-index:1}
+.stage .h-oven .tsvg{width:100%;height:100%}
+#homeMascot{position:absolute;left:50%;bottom:16px;margin-left:-136px;width:156px;height:166px;z-index:2}
+.say{position:absolute;left:2%;top:0;max-width:230px;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:7px 12px;font-weight:700;font-size:13.5px;box-shadow:0 4px 0 var(--ink);z-index:3;line-height:1.35}
+.say::after{content:'';position:absolute;left:56px;bottom:-12px;border-width:12px 8px 0 8px;border-style:solid;border-color:var(--ink) transparent transparent transparent}
+.say.pop{animation:sayPop .35s}
+.spark{position:absolute;font-size:20px;animation:twinkle 1.8s infinite;pointer-events:none}
+.kicker{display:inline-block;margin-top:14px;font:600 11.5px var(--fh);letter-spacing:2px;background:var(--ink);color:#fff;border-radius:999px;padding:3px 12px}
+.title{position:relative;font:600 70px/1 var(--fh);margin:8px 0 0;color:var(--pink);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--ink),0 9px 0 var(--sun),0 18px 26px rgba(59,35,24,.25);transform:rotate(-3deg)}
+.subt{display:inline-block;margin-top:14px;background:linear-gradient(180deg,#ffe48c,var(--sun));border:3px solid var(--ink);border-radius:999px;padding:2px 18px;font:600 22px var(--fh);transform:rotate(2deg);box-shadow:0 3px 0 var(--ink)}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.chips span{margin:3px;background:rgba(255,255,255,.92);border:2.5px solid var(--ink);border-radius:999px;padding:2px 11px;font-weight:700;font-size:13px;box-shadow:0 2px 0 var(--ink)}
+.modes>*+*{margin-top:12px}
+.mode{--bg:#fff;display:flex;align-items:center;width:100%;text-align:left;border:3px solid var(--ink);border-radius:24px;padding:14px 44px 14px 14px;background:var(--bg);color:#fff;text-shadow:0 2px 0 rgba(59,35,24,.3);box-shadow:0 5px 0 var(--ink),var(--soft);cursor:pointer;position:relative;overflow:hidden;transition:transform .08s,box-shadow .08s;touch-action:manipulation}
+.mode:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.mode::before{content:'';position:absolute;left:12px;right:12px;top:4px;height:34%;border-radius:14px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none}
+.mode::after{content:'›';position:absolute;right:16px;top:50%;transform:translateY(-52%);font:600 38px var(--fh);opacity:.85}
+.mode .mi{width:56px;height:56px;flex:none;margin-right:13px;border-radius:18px;background:#fff;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.07);text-shadow:none}
+.mode b{display:block;font:600 20px var(--fh)}
+.mode small{font-size:13px;font-weight:600;opacity:.95}
+.mode.pink{--bg:linear-gradient(135deg,#ffa3bb 0%,#ff5c84 100%)}
+.mode.sky{--bg:linear-gradient(135deg,#9cc8ff 0%,#4a88e6 100%)}
+.mode.mint{--bg:linear-gradient(135deg,#8ff0d3 0%,#2fb98f 100%)}
+.mode.sun{--bg:linear-gradient(135deg,#ffe48c 0%,#ffb63a 100%);color:var(--ink);text-shadow:none}
+.minirow{display:flex}
+.minirow>*{flex:1}
+.minirow>*+*{margin-left:10px}
+.bubbles span{position:fixed;bottom:-40px;font-size:18px;opacity:.55;animation:rise 12s linear infinite;pointer-events:none;z-index:1}
+/* ===== มาสคอต ===== */
+.mascot-wrap{position:relative;cursor:pointer;touch-action:manipulation}
+.mascot{width:100%;height:100%;display:block;overflow:visible}
+.mascot .m-all{transform-origin:80px 165px;animation:mIdle 2.4s ease-in-out infinite}
+.mascot .m-armR{transform-origin:126px 128px;animation:wave 1.4s ease-in-out infinite}
+.mascot .m-eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+.mascot .mo,.mascot .m-crown{display:none}
+.mascot.happy .mo.h,.mascot.wow .mo.w,.mascot.sad .mo.s,.mascot.king .m-crown{display:inline}
+.mascot.sad .m-armR{animation:none}
+.mascot.sad .m-all{animation:mSad 1.2s ease-in-out infinite}
+.mascot.wow .m-all{animation:mWow .4s ease-in-out infinite alternate}
+.mascot-wrap.jump .mascot .m-all{animation:mJump .7s ease-out}
+.puff{position:absolute;left:4%;bottom:14%;font-size:24px;pointer-events:none;animation:puff 1s ease-out forwards}
+/* ===== ห้องรอ ===== */
+.lb-m{width:76px;height:82px;margin:0 auto -4px}
+.codebox{display:flex;justify-content:center;margin:6px 0 12px}
+.codebox span{width:50px;height:60px;margin:0 3px;display:flex;align-items:center;justify-content:center;font:600 32px var(--fh);background:linear-gradient(180deg,#ffe48c,var(--sun));border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink)}
+.codebox span:nth-child(even){transform:rotate(3deg);background:linear-gradient(180deg,#ffc2d1,#ff94ad)}
+.codebox span:nth-child(odd){transform:rotate(-2deg)}
+.plist{list-style:none;margin:8px 0;padding:0}
+.plist li{display:flex;align-items:center;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:6px 10px;font-weight:700;box-shadow:0 3px 0 rgba(59,35,24,.25);margin-top:7px}
+.plist .av{width:34px;height:34px;margin-right:9px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2.5px solid var(--ink);font-size:19px;flex:none}
+.plist .st{margin-left:auto;margin-right:4px;font-size:12px;font-weight:700}
+.netst{font-size:13px;text-align:center;margin-top:8px;font-weight:600}
+/* ===== หน้าเกม ===== */
+#scr-game{flex-direction:row;justify-content:center}
+.gmain{flex:1;max-width:640px;height:100%;display:flex;flex-direction:column;min-width:0;padding-top:env(safe-area-inset-top)}
+.logside{display:none}
+@media(min-width:980px){.logside{display:flex;flex-direction:column;width:320px;margin:12px 12px 12px 0;background:var(--cream);border:3px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--ink),var(--soft);overflow:hidden}.logside h3{margin:0;padding:10px 14px;border-bottom:3px solid var(--ink);background:linear-gradient(#ffc2d1,#ff94ad)}.logside .log{flex:1;overflow-y:auto}#btnLog{display:none}}
+.topbar{display:flex;align-items:center;margin:8px 8px 0;padding:6px;flex:none;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:2.5px solid var(--ink);border-radius:18px;box-shadow:0 3px 0 var(--ink)}
+.topbar>*+*{margin-left:6px}
+.brand{font:600 16px var(--fh);background:linear-gradient(180deg,#ffc2d1,#ff94ad);border:2.5px solid var(--ink);border-radius:12px;padding:3px 10px;white-space:nowrap}
+.roomchip{font:600 13px var(--fh);background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:4px 9px;white-space:nowrap;cursor:pointer;display:none;align-items:center}
+.roomchip .dot{width:10px;height:10px;margin-right:5px;border-radius:50%;background:#2ecc71;border:2px solid var(--ink)}
+.roomchip.bad .dot{background:var(--red);animation:pulse .8s infinite}
+.spacer{flex:1}
+.topbar .ibtn{width:34px;height:34px;font-size:15px;border-radius:11px}
+#opps{display:flex;padding:16px 6px 4px;flex:none;justify-content:center}
+.opp{flex:1 1 0;min-width:0;max-width:136px;margin:0 3px;background:linear-gradient(180deg,#fff,#fff1e6);border:2.5px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink),0 8px 14px rgba(59,35,24,.12);padding:6px 3px 5px;text-align:center;position:relative;cursor:pointer;transition:transform .15s,background .15s;touch-action:manipulation}
+.opp .av{width:38px;height:38px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 15%,var(--av) 60%);border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:21px}
+.opp .on{font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;padding:0 2px}
+.opp .st{font-size:11px;display:flex;justify-content:center;align-items:center;font-weight:700;white-space:nowrap}
+.opp .fan{display:inline-flex;height:13px;align-items:flex-end;margin-right:3px}
+.opp .fan i{display:block;width:8px;height:12px;background:#ff94ad;border:1.5px solid var(--ink);border-radius:2px;margin-left:-4px}
+.opp .fan i:first-child{margin-left:0}
+.opp .sc{background:#fff3c4;border-radius:6px;padding:0 3px;margin-left:3px}
+.opp.turn{background:linear-gradient(180deg,#fffbe0,#ffe48c);border-color:#d63d68;box-shadow:0 4px 0 #d63d68,0 0 0 4px rgba(255,111,145,.25)}
+.opp.turn .av{box-shadow:0 0 0 3px var(--sun),0 0 0 6px var(--pink);animation:hop 1s ease-in-out infinite}
+.opp.pickable{border-style:dashed}
+.opp.sel{background:var(--sun);border-style:solid;transform:translateY(-4px) scale(1.04)}
+.opp.asked{animation:wiggle .45s 3}
+.opp.offline{opacity:.55;filter:grayscale(.6)}
+.opp .otag{position:absolute;top:-10px;right:-6px;font-size:10px;background:var(--ink);color:#fff;border-radius:8px;padding:1px 5px;font-weight:700}
+.opp .tmark{position:absolute;top:-11px;left:50%;transform:translateX(-50%);font-size:9.5px;background:var(--pink);color:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 5px;font-weight:700;white-space:nowrap;z-index:1}
+#table{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:2px 8px}
+#table::before{content:'';position:absolute;left:50%;top:44%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,255,255,0) 65%);pointer-events:none}
+#ovenBox{position:relative;height:20vh;width:18vh;max-height:172px;max-width:155px;min-height:78px;min-width:70px;margin-bottom:12px}
+#ovenBox .mat{position:absolute;left:-26%;right:-26%;bottom:-6%;height:22%;border-radius:12px;background:linear-gradient(180deg,#e3a978,#c07f50);border:3px solid var(--ink);box-shadow:inset 0 4px 0 rgba(255,255,255,.35)}
+#oven{position:absolute;top:0;left:0;right:0;bottom:6%}
+#oven .tsvg{width:100%;height:100%}
+.tray{position:absolute;right:-54px;top:28%;width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);background:radial-gradient(circle at 30% 35%,#5a3524 0 3px,transparent 4px),radial-gradient(circle at 66% 30%,#5a3524 0 3px,transparent 4px),radial-gradient(circle at 50% 66%,#5a3524 0 3px,transparent 4px),radial-gradient(circle at 35% 30%,#f7d19a,#d9984f 70%)}
+.tray span{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);background:var(--sun);border:2.5px solid var(--ink);border-radius:10px;padding:0 6px;font:600 13px var(--fh);white-space:nowrap}
+.thint{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);background:var(--pink);color:#fff;border:3px solid var(--ink);border-radius:12px;padding:1px 9px;font-size:12px;font-weight:700;white-space:nowrap;display:none;z-index:2}
+#ovenBox.can-draw{cursor:pointer;animation:bob .9s ease-in-out infinite}
+#ovenBox.can-draw .thint{display:block}
+#ovenBox.baking .tsvg{animation:flushShake .7s}
+#ovenBox.baking .win{animation:hotFlash .7s}
+.win{animation:ovenGlow 2.4s ease-in-out infinite}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+.srow{display:flex;align-items:center;max-width:98%;position:relative}
+#gMascot{width:46px;height:50px;flex:none;margin-right:10px}
+.status{position:relative;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:6px 12px;font-weight:700;font-size:14px;text-align:center;box-shadow:0 3px 0 var(--ink);line-height:1.35}
+.status::before{content:'';position:absolute;left:-11px;top:50%;margin-top:-8px;border-width:8px 11px 8px 0;border-style:solid;border-color:transparent var(--ink) transparent transparent}
+.status.me{background:#fff2b0}
+.ticker{position:relative;font-size:12px;text-align:center;max-width:96%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.85);border-radius:10px;padding:2px 10px;margin-top:6px}
+#board{flex:none;margin:2px 8px 0;background:rgba(255,248,238,.98);border:2.5px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink),0 10px 18px rgba(59,35,24,.12);padding:6px 7px 7px}
+.bhead{display:flex;align-items:center;margin-bottom:6px;min-height:32px}
+.bhead>*+*{margin-left:6px}
+.bhead .t{font:600 14px var(--fh);white-space:nowrap}
+.pbar{flex:1;max-width:80px;height:11px;background:#f3e0d2;border:2px solid var(--ink);border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--sun));transition:width .4s}
+.score{font:600 12.5px var(--fh);background:#fff;border:2px solid var(--ink);border-radius:10px;padding:0 6px;white-space:nowrap}
+.slots{display:flex}
+.slot{flex:1;margin-left:5px;height:8.5vh;min-height:44px;max-height:66px;border:2.5px dashed rgba(59,35,24,.35);border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;background:var(--cl);position:relative;overflow:hidden;text-align:center;font-weight:700}
+.slot:first-child{margin-left:0}
+.slot .si{font-size:18px;opacity:.5}
+.slot.full{border:2.5px solid var(--ink);background:#fff;box-shadow:inset 0 -4px 0 var(--cl)}
+.slot.full::before{content:'';position:absolute;top:0;left:0;right:0;height:9px;background:var(--cc);border-bottom:2px solid var(--ink)}
+.slot.full .se{font-size:22px;line-height:1;margin-top:7px}
+.slot.full .sn{font-size:9px;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.slot .sv{position:absolute;right:2px;bottom:2px;background:radial-gradient(circle at 35% 30%,#fff6b0,#ffc21a 65%);border:2px solid var(--ink);border-radius:50%;width:17px;height:17px;font:600 10px/13px var(--fh);text-align:center}
+.slot.newin{animation:pop .5s}
+#actions{flex:none;padding:8px 8px 2px;min-height:94px;display:flex;flex-direction:column;justify-content:center}
+.cats{display:flex}
+.catb{flex:1;margin-left:5px;border:2.5px solid var(--ink);border-radius:13px;background:#fff;box-shadow:0 3px 0 var(--ink);padding:4px 0 3px;font-size:10.5px;font-weight:700;cursor:pointer;position:relative;line-height:1.15;transition:transform .1s;touch-action:manipulation}
+.catb:first-child{margin-left:0}
+.catb .ic{font-size:19px;display:block}
+.catb.on{background:var(--cc);transform:translateY(-4px);box-shadow:0 6px 0 var(--ink)}
+.catb .need{position:absolute;top:-9px;right:-4px;background:var(--red);color:#fff;font-size:9px;border-radius:7px;padding:0 4px;border:2px solid var(--ink)}
+.askrow{display:flex;align-items:center;margin-top:7px}
+.askrow .tgt{flex:1;min-width:0;margin-right:6px;font-size:13px;background:#fff;border:2.5px solid var(--ink);border-radius:13px;padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.wait{text-align:center;font-weight:700;font-size:15px}
+.overrow{display:flex;justify-content:center;margin-top:8px}
+.overrow>*+*{margin-left:8px}
+.dots::after{content:'';animation:dots 1.2s steps(4) infinite}
+#hand{flex:none;overflow-x:auto;overflow-y:hidden;padding:14px 10px calc(10px + env(safe-area-inset-bottom));height:calc(var(--cw)*1.4 + 28px + env(safe-area-inset-bottom));margin:6px 6px 0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 2px,transparent 2px 24px),linear-gradient(180deg,#b07850,#7d4f31);border:3px solid var(--ink);border-bottom:none;border-radius:24px 24px 0 0;box-shadow:inset 0 6px 0 rgba(255,255,255,.18),0 -6px 18px rgba(59,35,24,.15);scrollbar-width:none}
+#hand::-webkit-scrollbar{display:none}
+.hrow{display:flex;align-items:flex-end;width:max-content;margin:0 auto;height:100%}
+.hrow>.card+.card{margin-left:6px}
+.hrow .empty{font-weight:700;color:#fff;opacity:.9;align-self:center;padding:0 10px}
+/* ===== การ์ด ===== */
+.card{--cc:#ddd;--cl:#f4f4f4;flex:none;width:var(--cw);height:calc(var(--cw)*1.4);background:#fff;border:2.5px solid var(--ink);border-radius:calc(var(--cw)*.15);box-shadow:0 3px 0 var(--ink),0 8px 12px rgba(0,0,0,.18);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;transition:transform .15s;color:var(--ink)}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 38%);pointer-events:none;z-index:1}
+.card .ch{width:100%;background:var(--cc);background-image:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,0));border-bottom:2px solid var(--ink);font-size:calc(var(--cw)*.125);font-weight:700;text-align:center;padding:2px 0;white-space:nowrap;overflow:hidden}
+.card .art{width:calc(var(--cw)*.6);height:calc(var(--cw)*.6);border-radius:50%;margin-top:calc(var(--cw)*.07);display:flex;align-items:center;justify-content:center;font-size:calc(var(--cw)*.34);background:radial-gradient(circle at 35% 30%,#fff 0 18%,var(--cl) 70%);border:2px dashed var(--cc);flex:none}
+.card .cn{font-size:calc(var(--cw)*.128);font-weight:700;text-align:center;line-height:1.15;padding:2px 3px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .cv{position:absolute;bottom:3px;right:3px;width:calc(var(--cw)*.3);height:calc(var(--cw)*.3);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6b0,#ffc21a 62%,#e69b00);border:2px solid var(--ink);font-family:var(--fh);font-weight:600;font-size:calc(var(--cw)*.15);display:flex;align-items:center;justify-content:center;z-index:2}
+.card .cp{position:absolute;bottom:4px;left:4px;font-size:calc(var(--cw)*.13)}
+.card.top::after{content:'✓';position:absolute;top:calc(var(--cw)*.2);left:3px;width:15px;height:15px;border-radius:50%;background:var(--mint);border:2px solid var(--ink);font:700 9px/11px var(--fh);text-align:center;z-index:2}
+.card.dia{background:linear-gradient(170deg,#6b4a3a,#2e1d16)}
+.card.dia .ch{background:#ff8a3d;color:#fff;background-image:none}
+.card.dia .art{background:repeating-linear-gradient(45deg,#ff8a3d 0 6px,#3b2318 6px 12px);border:2px solid var(--ink)}
+.card.dia .cn{color:#ffd9b0}
+.card.dia .cv{background:#fff;color:#d6002a}
+.card.back{background:#ff8fab;background-image:radial-gradient(#ffc2d1 22%,transparent 24%),radial-gradient(#ffc2d1 22%,transparent 24%);background-size:16px 16px;background-position:0 0,8px 8px;justify-content:center}
+.card.back .lg{width:calc(var(--cw)*.6);height:calc(var(--cw)*.6);border-radius:50%;background:var(--sun);border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:calc(var(--cw)*.32);box-shadow:0 3px 0 var(--ink);margin-bottom:4px}
+.card.back b{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 5px;font-family:var(--fh);font-size:calc(var(--cw)*.14);transform:rotate(-6deg)}
+.card.new{animation:pop .6s}
+@media (hover:hover){.hrow .card:hover{transform:translateY(-10px) rotate(-2deg);z-index:3}}
+.card.sm{--cw:56px}
+.gallery .grid .card{margin:0 6px 6px 0}
+.fly{position:fixed;z-index:80;pointer-events:none;left:0;top:0}
+.fly .card{--cw:70px;box-shadow:0 10px 18px rgba(0,0,0,.25)}
+/* ===== หน้าต่างลอย ===== */
+.ov{position:fixed;top:0;left:0;right:0;bottom:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(59,35,24,.55);padding:14px}
+.ov.show{display:flex}
+.modal{background:var(--cream);border:3px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink),0 20px 40px rgba(0,0,0,.25);width:100%;max-width:540px;max-height:92vh;display:flex;flex-direction:column;animation:popin .28s;overflow:hidden}
+.modal .mh{padding:10px 14px;border-bottom:3px solid var(--ink);display:flex;align-items:center;font:600 19px var(--fh);background:linear-gradient(#ffc2d1,#ff94ad)}
+.modal .mh .x{margin-left:auto}
+.modal .mb{padding:14px 16px;overflow-y:auto;-webkit-overflow-scrolling:touch;line-height:1.6}
+.modal .mf{padding:10px 14px;border-top:3px dashed rgba(59,35,24,.2);display:flex;justify-content:flex-end;flex-wrap:wrap;align-items:center}
+.modal .mf>*{margin:3px 0 3px 8px}
+.col{display:flex;flex-direction:column}
+.col>*+*{margin-top:12px}
+.tut-page{display:none}.tut-page.on{display:block;animation:popin .25s}
+.tut-page h3{margin:4px 0}
+.tut-art{font-size:40px;text-align:center;line-height:1.2;margin:4px 0 8px;background:#fff;border:3px dashed rgba(59,35,24,.25);border-radius:18px;padding:10px}
+.tut-m{width:90px;height:96px;margin:0 auto}
+.tut-dots{display:flex;margin-right:auto;align-items:center}
+.tut-dots i{width:10px;height:10px;margin-right:6px;border-radius:50%;background:rgba(59,35,24,.2);display:block}
+.tut-dots i.on{background:var(--pink);transform:scale(1.3)}
+.gallery h4{margin:12px 0 6px}
+.gallery .grid{display:flex;flex-wrap:wrap}
+.rulebox{background:#fff;border:2px dashed var(--ink);border-radius:14px;padding:8px 12px;font-size:13.5px}
+.vol{display:flex;align-items:center;margin:10px 0}
+.vol input[type=range]{flex:1;margin:0 10px;accent-color:var(--pink);height:28px}
+.sw{display:flex;align-items:center;justify-content:space-between;background:#fff;border:2.5px solid var(--ink);border-radius:15px;padding:8px 12px;margin-top:8px;font-weight:700}
+.log{list-style:none;margin:0;padding:0;font-size:13px}
+.log li{padding:6px 12px;border-bottom:1px dashed rgba(59,35,24,.15);line-height:1.4}
+.log li.turn{font-weight:700;color:#c2185b;text-align:center;background:#ffeef3}
+.log li.poo{background:#fff3c4}.log li.dia{background:#ffe2d0}.log li.good{background:#e6fbef}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--cream);border:3px solid var(--ink);border-bottom:none;border-radius:26px 26px 0 0;box-shadow:0 -8px 0 rgba(59,35,24,.2),0 -20px 40px rgba(0,0,0,.2);padding:14px 14px calc(16px + env(safe-area-inset-bottom));transform:translateY(120%);transition:transform .3s cubic-bezier(.3,1.3,.5,1);max-width:640px;margin:0 auto;visibility:hidden}
+.sheet.show{transform:none;visibility:visible}
+.sheet h3{margin:0 0 2px;font-size:18px}
+.sheet .row{display:flex;overflow-x:auto;padding:14px 2px 8px}
+.sheet .pick{cursor:pointer;text-align:center;flex:none;margin-right:10px}
+.sheet .pick:active .card{transform:translateY(-8px) rotate(-3deg)}
+@media (hover:hover){.sheet .pick:hover .card{transform:translateY(-8px) rotate(-3deg)}}
+.sheet .lbl{font-size:12px;font-weight:700;margin-top:5px}
+#reveal{background:none;flex-direction:column;overflow:hidden}
+#reveal::before{content:'';position:absolute;left:50%;top:50%;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;background:repeating-conic-gradient(#ffe3ec 0 10deg,#ffc9d8 10deg 20deg);animation:spin 14s linear infinite}
+.rv{text-align:center;position:relative;max-width:460px;width:100%}
+.rv h2{font-size:28px;margin:0;color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--ink)}
+.rv .pwrap{position:relative;width:50vw;max-width:210px;margin:6px auto 0;height:46vw;max-height:190px}
+.rv .bigcake{width:100%;height:100%;animation:pooIn .7s cubic-bezier(.3,1.6,.5,1)}
+.rv .bigcake.wob svg{animation:jelly .35s ease-in-out infinite alternate}
+.rv .aroma span{position:absolute;font-size:26px;color:#ff8a3d;animation:stink 1.6s ease-out infinite;font-weight:700}
+.rv .phrase{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px 12px;font-weight:700;font-size:16px;margin:8px auto;box-shadow:0 4px 0 var(--ink)}
+.rv .pts{font:600 48px/1 var(--fh);color:var(--pink);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.rv .row{display:flex;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.rv .row .card{--cw:56px;margin:0 2px}
+.rv .tap{font-size:12px;margin-top:8px;font-weight:700;opacity:.8}
+#dia{background:radial-gradient(circle,#7a4a2e 0%,#1f120c 80%)}
+#dia .dv{text-align:center;color:#fff;animation:popin .3s}
+#dia .dv .e{font-size:90px;animation:jelly .2s infinite alternate}
+#dia .dv h2{font-size:44px;margin:0;color:#ff8a3d;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:0 5px 0 #000}
+#dia .dv p{font-size:18px;font-weight:700;background:rgba(255,255,255,.12);border-radius:14px;padding:6px 14px}
+.banner{position:fixed;left:50%;top:40%;z-index:85;font:600 24px var(--fh);background:var(--sun);border:3px solid var(--ink);border-radius:18px;padding:8px 22px;box-shadow:0 5px 0 var(--ink);animation:bannerIn 1s forwards;pointer-events:none;white-space:nowrap}
+.banner.me{background:var(--pink);color:#fff}
+.bubble{position:fixed;z-index:86;transform:translate(-50%,-100%);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:4px 10px;font-weight:700;font-size:13px;white-space:nowrap;animation:bubIn .25s;pointer-events:none;box-shadow:0 3px 0 var(--ink)}
+.bubble::after{content:'';position:absolute;left:50%;bottom:-10px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--ink)}
+.bubble.no{background:#ffe2d0}
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);z-index:99;background:var(--ink);color:#fff;border-radius:14px;padding:8px 16px;font-weight:700;font-size:14px;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.cf{position:fixed;top:-50px;z-index:95;font-size:26px;animation:fall linear forwards;pointer-events:none}
+body.shake .gmain{animation:shake .5s}
+.res-m{width:110px;height:118px;margin:0 auto 4px}
+.restbl{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14px}
+.restbl td{background:#fff;padding:6px;border-top:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink)}
+.restbl td:first-child{border-left:2.5px solid var(--ink);border-radius:12px 0 0 12px;font-size:20px;text-align:center}
+.restbl td:last-child{border-right:2.5px solid var(--ink);border-radius:0 12px 12px 0;font:600 18px var(--fh);text-align:right}
+.restbl tr.win td{background:#fff3c4}
+.restbl th{font-size:11px;font-weight:700;opacity:.7;text-align:left;padding:0 6px}
+.mini{font-size:11.5px;opacity:.85}
+@media (max-height:680px){#ovenBox{height:15vh;width:13.5vh;min-height:60px;min-width:54px}.ticker{display:none}.opp .av{width:28px;height:28px;font-size:15px}:root{--cw:62px}.slot{height:44px}#actions{min-height:86px}#opps{padding-top:12px}#gMascot{width:38px;height:42px}}
+@media (max-width:360px){.title{font-size:56px}#homeMascot{margin-left:-122px;width:138px;height:148px}.stage .h-oven{width:94px;height:104px}.brand{display:none}}
+@media (min-width:640px){:root{--cw:82px}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes twinkle{0%,100%{transform:scale(.6);opacity:.3}50%{transform:scale(1.2);opacity:1}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes popin{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-2deg)}}
+@keyframes bannerIn{0%{transform:translate(-50%,-50%) scale(.3) rotate(-8deg);opacity:0}20%{transform:translate(-50%,-50%) scale(1.1) rotate(2deg);opacity:1}80%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-70%) scale(.9);opacity:0}}
+@keyframes bubIn{from{transform:translate(-50%,-80%) scale(.5);opacity:0}to{transform:translate(-50%,-100%) scale(1);opacity:1}}
+@keyframes sayPop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+@keyframes shake{0%,100%{transform:translate(0)}20%{transform:translate(-8px,4px)}40%{transform:translate(8px,-4px)}60%{transform:translate(-6px,2px)}80%{transform:translate(6px,-2px)}}
+@keyframes flushShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg) scale(1.03)}75%{transform:rotate(4deg) scale(1.03)}}
+@keyframes ovenGlow{0%,100%{opacity:.8}50%{opacity:1}}
+@keyframes hotFlash{0%,100%{fill:#ffad5c}50%{fill:#fff1a8}}
+@keyframes jelly{from{transform:scale(1.06,.94)}to{transform:scale(.94,1.06)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pooIn{from{transform:translateY(-120px) scale(.3)}to{transform:none}}
+@keyframes dealIn{from{transform:translateY(40px) scale(.5);opacity:0}}
+@keyframes stink{0%{transform:translateY(0) scale(.6);opacity:0}30%{opacity:1}100%{transform:translateY(-60px) scale(1.2);opacity:0}}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg)}}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+@keyframes mIdle{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.96)}}
+@keyframes mSad{0%,100%{transform:rotate(-3deg) scale(1,.97)}50%{transform:rotate(3deg) scale(1,.97)}}
+@keyframes mWow{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+@keyframes mJump{0%{transform:scale(1.15,.8)}30%{transform:translateY(-42px) scale(.9,1.12) rotate(-6deg)}60%{transform:translateY(0) scale(1.12,.88)}100%{transform:none}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg)}}
+@keyframes puff{from{transform:translate(0,0) scale(.5);opacity:1}to{transform:translate(-46px,-14px) scale(1.5);opacity:0}}
+</style>
+</head>
+<body>
+<div id="bootWarn"><div class="bw"><div class="bwt">😵 กดปุ่มไม่ได้ใช่ไหม?</div><div>JavaScript ของเกม<b>ไม่ได้ทำงาน</b> ลองวิธีนี้:</div><ol><li>บันทึกโค้ดเป็นไฟล์ <b>index.html</b> แล้วเปิดด้วยเบราว์เซอร์ (หน้าพรีวิวบางแอปไม่รันสคริปต์)</li><li>เปิดในหน้าต่าง<b>ไม่ระบุตัวตน</b> (Chrome: Ctrl+Shift+N) เพื่อปิดส่วนขยายทั้งหมด</li><li>ใช้ Chrome / Safari / Edge เวอร์ชันล่าสุด</li></ol><pre id="bootErr"></pre></div></div>
+<div class="bubbles" id="bubbles"></div>
+
+<!-- หน้าแรก -->
+<section class="screen active scroll" id="scr-home">
+  <div class="awning"></div>
+  <div class="wrap">
+    <div class="hero">
+      <div class="stage">
+        <div class="glow"></div>
+        <div class="floor"></div>
+        <span class="spark" style="left:2%;top:56%">🍓</span><span class="spark" style="right:30%;top:16%;animation-delay:.6s">✨</span><span class="spark" style="right:2%;top:30%;animation-delay:1.1s">🍬</span>
+        <div class="h-oven" id="homeOven"></div>
+        <div class="mascot-wrap track" id="homeMascot" role="button" aria-label="น้องคัพปุ๊ก"></div>
+        <div class="say" id="homeSay">สวัสดี! เราชื่อ “น้องคัพปุ๊ก” 🧁</div>
+      </div>
+      <div class="kicker">CAKE CHAOS · PARTY CARD GAME</div>
+      <h1 class="title">เค้กป่วน</h1>
+      <div class="subt">ก๊วนเตาอบ</div>
+      <div class="chips"><span>👥 2–6 คน</span><span>🃏 63 ใบ</span><span>🎂 5 หมวด</span></div>
+    </div>
+    <div class="modes">
+      <button class="mode pink" id="btnSolo"><span class="mi">🤖</span><span><b>เล่นกับบอท</b><small>ฝึกฝีมือ · บอท 3 ระดับ</small></span></button>
+      <button class="mode sky" id="btnOnline"><span class="mi">🌐</span><span><b>เล่นออนไลน์กับเพื่อน</b><small>เชื่อมตรง P2P · รหัสห้อง 5 ตัว</small></span></button>
+      <button class="mode mint" id="btnResume" style="display:none"><span class="mi">♻️</span><span><b>กู้ห้องเดิม</b><small id="resumeTxt"></small></span></button>
+      <button class="mode sun" id="btnRejoin" style="display:none"><span class="mi">🔁</span><span><b>กลับเข้าห้องเดิม</b><small id="rejoinTxt"></small></span></button>
+      <div class="minirow"><button class="btn white" id="btnTut">📖 วิธีเล่น</button><button class="btn white" id="btnSound">🔊 เสียง</button></div>
+    </div>
+    <p class="note center">แตะน้องคัพปุ๊กดูสิ! 👆<br>เกมการ์ดปาร์ตี้แนวสะสมชุด · ชื่อ ตัวละคร การ์ด และภาพวาดสร้างใหม่ทั้งหมด</p>
+  </div>
+</section>
+
+<!-- เล่นกับบอท -->
+<section class="screen scroll" id="scr-solo">
+  <div class="wrap">
+    <div class="panel">
+      <div class="subhead"><button class="ibtn" data-go="home">⬅</button><h2>🤖 เล่นกับบอท</h2></div>
+      <label class="lb">ชื่อของคุณ</label>
+      <input class="inp" id="soloName" maxlength="12" placeholder="เช่น เชฟมือทอง">
+      <label class="lb">จำนวนผู้เล่นทั้งหมด (รวมคุณ)</label>
+      <div class="seg" id="soloCount"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4" class="on">4</button><button data-v="5">5</button><button data-v="6">6</button></div>
+      <label class="lb">ความเก๋าของบอท</label>
+      <div class="seg" id="soloLvl"><button data-v="easy">มือใหม่ 🐣</button><button data-v="normal" class="on">ปกติ 🧁</button><button data-v="hard">เซียน 🧠</button></div>
+      <p class="note">บอทจำได้เฉพาะสิ่งที่ทุกคนเห็นบนโต๊ะ (ใครขอหมวดไหน ใครตอบว่าไม่มี ใครได้การ์ดหมวดไหนไป) กับการ์ดในมือตัวเอง — ไม่แอบดูมือใคร</p>
+      <button class="btn big pink wide" id="soloStart">🎂 เริ่มอบเลย!</button>
+    </div>
+  </div>
+</section>
+
+<!-- ออนไลน์ -->
+<section class="screen scroll" id="scr-online">
+  <div class="wrap">
+    <div class="panel">
+      <div class="subhead"><button class="ibtn" data-go="home">⬅</button><h2>🌐 ออนไลน์ P2P</h2></div>
+      <label class="lb">ชื่อของคุณ (ใช้ชื่อเดิมเพื่อกลับเข้าห้อง)</label>
+      <input class="inp" id="onName" maxlength="12" placeholder="ชื่อเชฟสุดเท่">
+      <div class="tabs"><button id="tabCreate" class="on">🏠 สร้างห้อง</button><button id="tabJoin">🚪 เข้าห้อง</button></div>
+      <div id="createBox">
+        <p class="note">คุณจะเป็นโฮสต์ เกมทั้งหมดรันบนเครื่องคุณ แล้วส่งให้เพื่อนแบบเชื่อมตรงผ่าน WebRTC — อย่าปิดหน้านี้ระหว่างเล่นนะ</p>
+        <button class="btn big pink wide" id="onCreate">✨ สร้างห้องใหม่</button>
+      </div>
+      <div id="joinBox" style="display:none">
+        <label class="lb">รหัสห้อง 5 ตัว</label>
+        <input class="inp code-inp" id="onCode" maxlength="5" placeholder="ABCDE" autocomplete="off" autocapitalize="characters">
+        <button class="btn big sky wide" id="onJoin" style="margin-top:12px">🚪 เข้าห้อง</button>
+      </div>
+      <p class="note" style="margin-top:12px">ใช้เซิร์ฟเวอร์สาธารณะของ PeerJS แค่ช่วยให้เครื่องรู้จักกันตอนแรก จากนั้นคุยกันตรงแบบ P2P · บางเครือข่าย (Wi-Fi บริษัท / มือถือบางค่าย) อาจเชื่อมไม่ได้ · แนะนำให้เปิดไฟล์ผ่านเว็บ https</p>
+    </div>
+  </div>
+</section>
+
+<!-- ห้องรอ -->
+<section class="screen scroll" id="scr-lobby">
+  <div class="wrap">
+    <div class="panel">
+      <div class="subhead"><button class="ibtn" id="lbLeave">⬅</button><h2>🛋️ ห้องรอ</h2></div>
+      <div class="lb-m mascot-wrap" id="lbMascot"></div>
+      <div style="text-align:center;font-weight:700">รหัสห้อง</div>
+      <div class="codebox" id="lbCode"></div>
+      <div class="minirow"><button class="btn sm white" id="lbCopy">📋 คัดลอกลิงก์</button><button class="btn sm mint" id="lbShare">📤 แชร์</button></div>
+      <label class="lb">ผู้เล่นในห้อง (<span id="lbN">0</span>/6)</label>
+      <ul class="plist" id="lbList"></ul>
+      <div id="lbHost">
+        <button class="btn sm white wide" id="lbAddBot">➕ เพิ่มบอท</button>
+        <button class="btn big pink wide" id="lbStart" style="margin-top:12px">🎂 เริ่มเกม!</button>
+      </div>
+      <div id="lbWait" class="wait" style="display:none;margin-top:8px">รอโฮสต์กดเริ่มเกม<span class="dots"></span></div>
+      <div class="netst" id="lbStatus"></div>
+    </div>
+  </div>
+</section>
+
+<!-- เกม -->
+<section class="screen" id="scr-game">
+  <div class="gmain">
+    <header class="topbar">
+      <div class="brand">🧁 เค้กป่วน</div>
+      <button class="roomchip" id="roomChip"><span class="dot"></span><span id="roomTxt"></span></button>
+      <div class="spacer"></div>
+      <button class="ibtn" id="btnLog" title="ประวัติ">📜</button>
+      <button class="ibtn" id="btnBgm" title="เพลง">🎵</button>
+      <button class="ibtn" id="btnSfx" title="เอฟเฟกต์">🔊</button>
+      <button class="ibtn" id="btnMenu" title="เมนู">☰</button>
+    </header>
+    <div id="opps"></div>
+    <div id="table">
+      <div id="ovenBox"><div class="mat"></div><div id="oven"></div><div class="tray"><span id="deckN">0</span></div><div class="thint">แตะเพื่อหยิบ!</div></div>
+      <div class="srow"><div class="mascot-wrap" id="gMascot"></div><div class="status" id="status"></div></div>
+      <div class="ticker" id="ticker"></div>
+    </div>
+    <div id="board"></div>
+    <div id="actions"></div>
+    <div id="hand"><div class="hrow"></div></div>
+  </div>
+  <aside class="logside"><h3>📜 ประวัติบนโต๊ะ</h3><ul class="log" id="logSide"></ul></aside>
+</section>
+
+<div class="sheet" id="sheet"></div>
+
+<div class="ov" id="ovTut"><div class="modal">
+  <div class="mh">📖 วิธีเล่น เค้กป่วน <button class="ibtn x" data-close>✕</button></div>
+  <div class="mb" id="tutBody">
+    <div class="tut-page on"><div class="tut-m mascot-wrap" id="tutMascot"></div><div class="tut-art">👩‍🍳 🎂 🎨 🍒 😋 = 🧁</div><h3>เป้าหมาย</h3>
+      <p>สะสมการ์ดให้ครบ <b>5 หมวด</b> หมวดละ 1 ใบ: <b>คนอบ · ขนาด · สีครีม · ท็อปปิ้ง · รสชาติ</b> แล้วกด “อบเลย!” เพื่อเก็บแต้ม <b>ยิ่งพิสดาร ยิ่งได้แต้มเยอะ</b> 🤪 ใครแต้มรวมมากสุดตอนจบเกมชนะ!</p></div>
+    <div class="tut-page"><div class="tut-art">🙋 ➡️ 🐰 “มี 🎨 สีครีมไหม?”</div><h3>ตาของคุณ: ขอการ์ด</h3>
+      <p>แตะ <b>คู่แข่ง 1 คน</b> ด้านบน แล้วเลือก <b>หมวด 1 หมวด</b> จากนั้นกด “ขอเลย!”</p>
+      <p>ถ้าเขามีการ์ดหมวดนั้น <b>ต้องให้คุณ 1 ใบ</b> (เขาเลือกเองว่าจะให้ใบไหน) แล้วคุณ<b>ขอต่อได้เรื่อย ๆ</b> จนกว่าจะพลาด</p></div>
+    <div class="tut-page"><div class="tut-art">🐰 “ไม่มี! ไปหยิบจากเตาเองนะ!” 🍳</div><h3>ขอพลาด = หยิบจากเตาอบ</h3>
+      <p>ถ้าเขาไม่มี การขอจบลง ให้แตะ <b>เตาอบ</b> เพื่อหยิบ 1 ใบ จากนั้นอบเค้กได้ถ้าครบชุด แล้วกด <b>จบเทิร์น</b></p>
+      <p>กด <b>🎂 อบเลย!</b> ได้ทุกเมื่อในตาของคุณที่มีครบ 5 หมวด (เกมเลือกใบแต้มสูงสุดให้อัตโนมัติ — ใบที่มี ✓ คือใบที่จะถูกใช้)</p></div>
+    <div class="tut-page"><div class="tut-art">🔥 💨 😱</div><h3>การ์ดเค้กไหม้</h3>
+      <p>• <b>หยิบได้เค้กไหม้</b> = จบเทิร์นทันที! (อบเค้กไม่ได้แล้ว)</p>
+      <p>• เมื่อถูกขอหมวดที่คุณ<b>มีจริง</b> จะ <b>โยนเค้กไหม้ให้แทน</b> ก็ได้ — คนขอต้องรับไปและ<b>จบเทิร์นทันที</b></p>
+      <p>• เค้กไหม้ที่ค้างในมือตอนจบเกม <b>ใบละ −3 แต้ม</b></p></div>
+    <div class="tut-page"><div class="tut-art">🍳 🏁 🏆</div><h3>จบเกม & นับแต้ม</h3>
+      <p>เมื่อ <b>เตาอบว่าง</b> (กองกลางหมด) เกมจบเมื่อจบเทิร์นนั้น</p>
+      <p><b>แต้มรวม</b> = แต้มของเค้กทุกก้อนที่อบแล้ว (บวกค่าการ์ดทั้ง 5 ใบ) − 3 × จำนวนเค้กไหม้ในมือ</p>
+      <div class="rulebox"><b>กติกาในเกมนี้</b><br>การ์ด 63 ใบ (5 หมวด × 11 ใบ ค่า 1–5 + เค้กไหม้ 8 ใบ) · แจกคนละ 5 ใบ · ขอสำเร็จขอต่อได้ · ขอพลาดหยิบจากเตาอบ 1 ใบ · หยิบได้เค้กไหม้จบเทิร์นทันที · เค้กไหม้ค้างมือใบละ −3 · จบเกมเมื่อเตาอบหมด · ไม่จำกัดจำนวนการ์ดในมือ</div></div>
+    <div class="tut-page"><h3>🃏 การ์ดทั้งหมด 63 ใบ</h3><div class="gallery" id="gallery"></div></div>
+  </div>
+  <div class="mf"><div class="tut-dots" id="tutDots"></div><button class="btn sm white" id="tutPrev">◀ ก่อนหน้า</button><button class="btn sm pink" id="tutNext">ถัดไป ▶</button></div>
+</div></div>
+
+<div class="ov" id="ovSound"><div class="modal" style="max-width:420px">
+  <div class="mh">🔊 ตั้งค่าเสียง <button class="ibtn x" data-close>✕</button></div>
+  <div class="mb">
+    <div class="sw">🎵 เพลงประกอบ <button class="btn sm" id="swBgm">เปิด</button></div>
+    <div class="vol">🔉<input type="range" id="volBgm" min="0" max="1" step="0.05">🔊</div>
+    <div class="sw">🔔 เสียงเอฟเฟกต์ <button class="btn sm" id="swSfx">เปิด</button></div>
+    <div class="vol">🔉<input type="range" id="volSfx" min="0" max="1" step="0.05">🔊</div>
+    <button class="btn white wide" id="testSfx">🔔 ทดสอบเสียงเตาอบ</button>
+  </div>
+</div></div>
+
+<div class="ov" id="ovLog"><div class="modal">
+  <div class="mh">📜 ประวัติบนโต๊ะ <button class="ibtn x" data-close>✕</button></div>
+  <div class="mb" style="padding:0" id="logBox"><ul class="log" id="logList"></ul></div>
+</div></div>
+
+<div class="ov" id="ovMenu"><div class="modal" style="max-width:380px">
+  <div class="mh">☰ เมนู <button class="ibtn x" data-close>✕</button></div>
+  <div class="mb col">
+    <button class="btn white" id="mTut">📖 วิธีเล่น</button>
+    <button class="btn white" id="mSound">🔊 ตั้งค่าเสียง</button>
+    <button class="btn white" id="mCopy">📋 คัดลอกลิงก์ห้อง</button>
+    <button class="btn red" id="mLeave">🚪 ออกจากเกม</button>
+  </div>
+</div></div>
+
+<div class="ov" id="ovConfirm"><div class="modal" style="max-width:380px">
+  <div class="mh">🤔 แน่ใจนะ?</div>
+  <div class="mb" id="cfText"></div>
+  <div class="mf"><button class="btn sm white" id="cfNo">ไม่ดีกว่า</button><button class="btn sm red" id="cfYes">ใช่!</button></div>
+</div></div>
+
+<div class="ov" id="ovResult"><div class="modal">
+  <div class="mh">🏆 สรุปผลการประกวดเค้ก</div>
+  <div class="mb" id="resBody"></div>
+  <div class="mf" id="resFoot"></div>
+</div></div>
+
+<div class="ov" id="reveal"></div>
+<div class="ov" id="dia"></div>
+<div id="toast"></div>
+
+<script>
+/* ทั้งเกมอยู่ในขอบเขตปิด ไม่สร้างตัวแปร global จึงไม่ชนกับส่วนขยายเบราว์เซอร์ */
+(function(){
+'use strict';
+var q=function(s){return document.querySelector(s)};
+var qa=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+/* ===== ที่เก็บข้อมูลแบบปลอดภัย ===== */
+var Store=(function(){var mem={},ok=false;
+  try{var ls=window.localStorage;ls.setItem('__cc','1');ls.removeItem('__cc');ok=true}catch(e){}
+  return{
+    get:function(k){if(ok){try{return localStorage.getItem(k)}catch(e){}}return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null},
+    set:function(k,v){mem[k]=String(v);if(ok){try{localStorage.setItem(k,v)}catch(e){}}},
+    del:function(k){delete mem[k];if(ok){try{localStorage.removeItem(k)}catch(e){}}},
+    json:function(k,d){try{var v=this.get(k);return v?JSON.parse(v):d}catch(e){return d}}}})();
+var SK={cid:'cakechaos_cid',audio:'cakechaos_audio',name:'cakechaos_name',host:'cakechaos_host',session:'cakechaos_session'};
+
+/* ===== กติกาและข้อมูลการ์ด ===== */
+var RULES={deal:5,burntPts:-3,swap:true,offlineWait:20000};
+var CATS=[
+  {k:'P',name:'คนอบ',icon:'👩‍🍳',col:'#ff9fb8',lt:'#ffe5ec'},
+  {k:'S',name:'ขนาด',icon:'🎂',col:'#ffbf6b',lt:'#ffeed6'},
+  {k:'C',name:'สีครีม',icon:'🎨',col:'#7fdcae',lt:'#dcf7ea'},
+  {k:'T',name:'ท็อปปิ้ง',icon:'🍒',col:'#80b8ff',lt:'#dfeeff'},
+  {k:'M',name:'รสชาติ',icon:'😋',col:'#c7a8ff',lt:'#efe6ff'}];
+var CATMAP={};CATS.forEach(function(c){CATMAP[c.k]=c});
+var RAW={
+P:[['เด็กฝึกงาน','🧒',1],['คุณแม่บ้าน','👩',1],['พ่อค้าตลาดนัด','🧔',2],['เชฟโรงแรม','👨‍🍳',2],['คุณยายสูตรลับ','👵',2],['นักมายากล','🎩',3],['หุ่นยนต์ทำขนม','🤖',3],['มนุษย์ต่างดาว','👽',3],['แวมไพร์ติดหวาน','🧛',4],['ไดโนเสาร์เชฟ','🦖',4],['ราชาขนมหวาน','👑',5]],
+S:[['จิ๋วเท่าคัพเค้ก','🧁',1],['ชิ้นพอดีคำ','🍰',1],['ปอนด์กลม','🎂',2],['ม้วนโรลยาว','🌀',2],['ถาดสี่เหลี่ยม','📦',2],['สองชั้นซ้อน','🏠',3],['ทรงหัวใจยักษ์','💝',3],['ยาวเป็นขบวนรถไฟ','🚂',3],['ห้าชั้นงานแต่ง','💒',4],['สูงเท่าหอคอย','🗼',4],['ใหญ่เท่าภูเขา','🏔️',5]],
+C:[['ขาวนม','🥛',1,'#fff6e6'],['ช็อกโกแลต','🍫',1,'#7a4a2a'],['ชมพูสตรอว์เบอร์รี','🍓',2,'#ff8fb8'],['เหลืองมะนาว','🍋',2,'#ffd84a'],['เขียวชาเขียว','🍵',2,'#8fcf6a'],['ม่วงอัญชัน','🍇',3,'#8a5cd6'],['ฟ้าบลูฮาวาย','🦋',3,'#5ec4ff'],['ส้มแครอท','🥕',3,'#ff9a3c'],['ดำชาร์โคล','⚫',4,'#3a3340'],['ลายม้าลาย','🦓',4,'zebra'],['รุ้งเจ็ดสี','🌈',5,'rainbow']],
+T:[['โรยน้ำตาล','✨',1],['เชอร์รีลูกเดียว','🍒',1],['วิปครีมฟู','☁️',2],['ลูกอมหลากสี','🍬',2],['คุกกี้ปัก','🍪',2],['มาร์ชเมลโลว์','🍡',3],['เยลลี่ดุ๊กดิ๊ก','🍮',3],['ป๊อปคอร์น','🍿',3],['ไอศกรีมละลาย','🍦',4],['ดอกไม้ไฟจริง','🎆',4],['เพชรกินได้','💎',5]],
+M:[['หวานปกติ','🙂',1],['หวานน้อย','😌',1],['เปรี้ยวจี๊ด','😖',2],['เค็มนิด ๆ','🌊',2],['ซ่าโซดา','🥤',2],['ทุเรียน','🍈',3],['กะปิ','🦐',3],['ปลาร้า','🐟',3],['ผักชีล้วน','🌿',4],['ซอสพริก','🌶️',4],['ลึกลับสุด ๆ','❓',5]]};
+var BURNT_COUNT=8;
+function buildDeck(){var d=[];
+  Object.keys(RAW).forEach(function(k){RAW[k].forEach(function(r,i){d.push({id:k+i,cat:k,name:r[0],e:r[1],v:r[2],hex:r[3]||null})})});
+  for(var i=0;i<BURNT_COUNT;i++)d.push({id:'D'+i,cat:'D',name:'เค้กไหม้เกรียม',e:'🔥',v:RULES.burntPts});
+  return d}/* 5×11 + 8 = 63 */
+var AV=['🐻','🐰','🐱','🐶','🐼','🦊'];
+var AVCOL=['#ffd9a8','#ffd1e0','#ffe9a0','#d6ecff','#e2e2e2','#ffc9a8'];
+var BOTNAMES=['น้องวิปครีม','ลุงแป้งโด','ป้าคาราเมล','เจ้าโดนัท','พี่มาการง','หนูครัวซองต์','อาเนยสด'];
+var MASCOT_LINES=['สวัสดี! เราชื่อ “น้องคัพปุ๊ก” 🧁','หิวขนมไหม? มาอบเค้กกัน!','ยิ่งพิสดาร ยิ่งได้แต้มเยอะ! 🤪','ระวังเค้กไหม้ 🔥 นะ!','ครบ 5 หมวด แล้วตะโกน “อบเลย!”','จิ้มพุงเราอีกแล้ว… จั๊กจี้! 🍓','อบเสร็จอย่าลืมปิดเตานะ 🍳','ชวนเพื่อนมาแข่งออนไลน์ได้นะ 🌐'];
+
+/* ===== เครื่องมือ ===== */
+function rnd(n){return Math.floor(Math.random()*n)}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function cleanName(n){return String(n||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,12)}
+function toast(msg,ms){var t=q('#toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show')},ms||2200)}
+function byCat(cards){var o={};cards.forEach(function(c){o[c.cat]=c});return o}
+function bestSet(hand){var out=[];for(var i=0;i<CATS.length;i++){var k=CATS[i].k;var cs=hand.filter(function(x){return x.cat===k}).sort(function(a,b){return b.v-a.v});if(!cs.length)return null;out.push(cs[0])}return out}
+function cakePhrase(set){var m=byCat(set);return m.P.name+' อบเค้ก'+m.S.name+' ครีม'+m.C.name+' ท็อปด้วย'+m.T.name+' รส'+m.M.name+'!'}
+function maxSeq(ev){var m=0;ev.forEach(function(e){if(e.seq>m)m=e.seq});return m}
+var CID=Store.get(SK.cid);if(!CID){CID=Math.random().toString(36).slice(2,10);Store.set(SK.cid,CID)}
+function safeReplaceUrl(){try{history.replaceState(null,'',location.pathname)}catch(e){}}
+function loadFonts(){try{var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Mitr:wght@400;500;600&display=swap';document.head.appendChild(l)}catch(e){}}
+
+/* ===== ภาพ SVG (วาดใหม่ทั้งหมด) ===== */
+var uidN=0;
+function ovenSVG(){return '<svg viewBox="0 0 140 156" class="tsvg"><g stroke="#3b2318" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">'+
+'<rect x="22" y="140" width="16" height="12" rx="4" fill="#c98a5e"/><rect x="102" y="140" width="16" height="12" rx="4" fill="#c98a5e"/>'+
+'<rect x="8" y="18" width="124" height="126" rx="20" fill="#fff4e8"/>'+
+'<path d="M8 52 L8 38 Q8 18 28 18 L112 18 Q132 18 132 38 L132 52 Z" fill="#ff9fb8"/>'+
+'<circle cx="25" cy="35" r="7" fill="#ffd35c"/><circle cx="115" cy="35" r="7" fill="#ffd35c"/>'+
+'<rect x="36" y="60" width="68" height="7" rx="3.5" fill="#c9cfd6"/>'+
+'<rect x="24" y="72" width="92" height="54" rx="12" fill="#5a3524"/>'+
+'<rect class="win" x="30" y="78" width="80" height="42" rx="8" fill="#ffad5c"/>'+
+'<path d="M52 112 L52 100 L88 100 L88 112 Z" fill="#ff8fb0" stroke-width="3"/><path d="M58 100 L58 92 L82 92 L82 100" fill="#fff0f5" stroke-width="3"/></g>'+
+'<path d="M42 92 q4 -4 0 -8 q-4 -4 0 -8" stroke="#fff3c4" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/><path d="M98 92 q4 -4 0 -8 q-4 -4 0 -8" stroke="#fff3c4" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/>'+
+'<path d="M16 62 L16 130" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>'+
+'<g class="eyes"><circle cx="56" cy="33" r="6" fill="#3b2318"/><circle cx="84" cy="33" r="6" fill="#3b2318"/><circle cx="58" cy="31" r="2.2" fill="#fff"/><circle cx="86" cy="31" r="2.2" fill="#fff"/></g>'+
+'<ellipse cx="44" cy="43" rx="5" ry="3" fill="#ff6f91"/><ellipse cx="96" cy="43" rx="5" ry="3" fill="#ff6f91"/>'+
+'<path d="M64 41 Q70 48 76 41" stroke="#3b2318" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'}
+function mascotSVG(mood,extra){var id='mg'+(++uidN);
+  return '<svg viewBox="0 0 160 170" class="mascot '+(mood||'happy')+' '+(extra||'')+'">'+
+  '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0ea"/><stop offset="1" stop-color="#ff8fb3"/></linearGradient></defs>'+
+  '<ellipse cx="80" cy="164" rx="46" ry="6" fill="#3b2318" opacity=".18"/>'+
+  '<g class="m-all"><g stroke="#3b2318" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+
+  '<ellipse cx="60" cy="157" rx="12" ry="6" fill="#c98a5e"/><ellipse cx="100" cy="157" rx="12" ry="6" fill="#c98a5e"/>'+
+  '<path d="M34 128 Q14 126 12 108" fill="none" stroke-width="7"/><circle cx="12" cy="103" r="7" fill="#ffe0c2"/>'+
+  '<g class="m-armR"><path d="M126 128 Q146 120 148 102" fill="none" stroke-width="7"/><circle cx="148" cy="97" r="7" fill="#ffe0c2"/></g>'+
+  '<path d="M26 104 L134 104 L120 158 L40 158 Z" fill="#ffd1dc"/></g>'+
+  '<path d="M46 106 L54 156 M66 106 L70 156 M94 106 L90 156 M114 106 L106 156" stroke="#ff9fb8" stroke-width="5" stroke-linecap="round"/>'+
+  '<path d="M26 104 L134 104 L120 158 L40 158 Z" fill="none" stroke="#3b2318" stroke-width="4" stroke-linejoin="round"/>'+
+  '<g stroke="#3b2318" stroke-width="4" stroke-linejoin="round" fill="url(#'+id+')"><ellipse cx="80" cy="100" rx="60" ry="15"/><ellipse cx="80" cy="80" rx="48" ry="15"/><ellipse cx="80" cy="62" rx="34" ry="12"/><path d="M66 56 Q72 32 94 40 Q80 44 90 56 Z"/></g>'+
+  '<path d="M86 30 Q90 20 98 16" stroke="#3b2318" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="84" cy="36" r="9" fill="#e8445a" stroke="#3b2318" stroke-width="3.5"/><circle cx="81" cy="33" r="2.5" fill="#fff" opacity=".8"/>'+
+  '<g class="m-crown"><path d="M60 26 L64 6 L72 16 L80 2 L88 16 L96 6 L100 26 Z" fill="#ffd35c" stroke="#3b2318" stroke-width="4" stroke-linejoin="round"/></g>'+
+  '<rect x="48" y="74" width="8" height="3" rx="1.5" fill="#5b9df0" transform="rotate(-25 52 75)"/><rect x="100" y="78" width="8" height="3" rx="1.5" fill="#ffd35c" transform="rotate(30 104 79)"/><rect x="70" y="92" width="8" height="3" rx="1.5" fill="#4fd1ac" transform="rotate(10 74 93)"/><rect x="40" y="96" width="8" height="3" rx="1.5" fill="#fff" transform="rotate(40 44 97)"/><rect x="110" y="96" width="8" height="3" rx="1.5" fill="#5b9df0" transform="rotate(-15 114 97)"/><rect x="88" y="62" width="8" height="3" rx="1.5" fill="#4fd1ac" transform="rotate(-40 92 63)"/>'+
+  '<ellipse cx="60" cy="76" rx="10" ry="4" fill="#fff" opacity=".5"/>'+
+  '<g class="m-eyes"><circle cx="64" cy="126" r="11" fill="#fff" stroke="#3b2318" stroke-width="3.5"/><circle cx="96" cy="126" r="11" fill="#fff" stroke="#3b2318" stroke-width="3.5"/>'+
+  '<g class="m-pupils"><circle cx="65" cy="127" r="5.5" fill="#3b2318"/><circle cx="97" cy="127" r="5.5" fill="#3b2318"/><circle cx="67.5" cy="124" r="2" fill="#fff"/><circle cx="99.5" cy="124" r="2" fill="#fff"/></g></g>'+
+  '<ellipse cx="47" cy="141" rx="6" ry="3.5" fill="#ff6f91" opacity=".75"/><ellipse cx="113" cy="141" rx="6" ry="3.5" fill="#ff6f91" opacity=".75"/>'+
+  '<path class="mo h" d="M71 138 Q80 152 89 138 Z" fill="#e8445a" stroke="#3b2318" stroke-width="3.5" stroke-linejoin="round"/>'+
+  '<ellipse class="mo w" cx="80" cy="145" rx="5" ry="6.5" fill="#e8445a" stroke="#3b2318" stroke-width="3.5"/>'+
+  '<path class="mo s" d="M71 149 Q80 139 89 149" fill="none" stroke="#3b2318" stroke-width="3.5" stroke-linecap="round"/>'+
+  '</g></svg>'}
+function cakeSVG(fill,tiers,top){fill=fill||'#ff8fb8';var id='ck'+(++uidN),defs='',f=fill;
+  if(fill==='rainbow'){defs='<linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5e7e"/><stop offset=".25" stop-color="#ffb347"/><stop offset=".5" stop-color="#ffe14d"/><stop offset=".75" stop-color="#6fdc7a"/><stop offset="1" stop-color="#6ec6ff"/></linearGradient>';f='url(#'+id+')'}
+  if(fill==='zebra'){defs='<pattern id="'+id+'" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="12" height="12" fill="#fff"/><rect width="6" height="12" fill="#2b2b2b"/></pattern>';f='url(#'+id+')'}
+  var s='<svg viewBox="0 0 120 120" style="width:100%;height:100%;overflow:visible"><defs>'+defs+'</defs>';
+  s+='<ellipse cx="60" cy="108" rx="58" ry="9" fill="#fff" stroke="#3b2318" stroke-width="4"/>';
+  var topY=104;
+  for(var i=0;i<tiers;i++){var w=100-i*24,x0=60-w/2,yb=104-i*26,yt=yb-26,q4=w/4;topY=yt;
+    s+='<rect x="'+x0+'" y="'+yt+'" width="'+w+'" height="26" rx="7" fill="#f3c98b" stroke="#3b2318" stroke-width="4"/>';
+    s+='<path d="M'+x0+' '+(yt+5)+' Q'+x0+' '+yt+' '+(x0+6)+' '+yt+' L'+(x0+w-6)+' '+yt+' Q'+(x0+w)+' '+yt+' '+(x0+w)+' '+(yt+5)+' L'+(x0+w)+' '+(yt+11)+' q'+(-q4/2)+' 8 '+(-q4)+' 0 q'+(-q4/2)+' 8 '+(-q4)+' 0 q'+(-q4/2)+' 8 '+(-q4)+' 0 q'+(-q4/2)+' 8 '+(-q4)+' 0 Z" fill="'+f+'" stroke="#3b2318" stroke-width="3" stroke-linejoin="round"/>'}
+  s+='<circle cx="48" cy="94" r="5" fill="#fff" stroke="#3b2318" stroke-width="2.5"/><circle cx="72" cy="94" r="5" fill="#fff" stroke="#3b2318" stroke-width="2.5"/>'+
+     '<circle cx="48.5" cy="94.5" r="2.4" fill="#3b2318"/><circle cx="72.5" cy="94.5" r="2.4" fill="#3b2318"/>'+
+     '<ellipse cx="38" cy="99" rx="4" ry="2.4" fill="#ff6f91" opacity=".7"/><ellipse cx="82" cy="99" rx="4" ry="2.4" fill="#ff6f91" opacity=".7"/>'+
+     '<path d="M55 99 Q60 104 65 99" stroke="#3b2318" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+  s+='<text x="60" y="'+(topY-3)+'" font-size="22" text-anchor="middle">'+esc(top||'🍒')+'</text></svg>';
+  return s}
+function cardHTML(c,extra){extra=extra||'';
+  if(!c)return backHTML(extra);
+  if(c.cat==='D')return '<div class="card dia '+extra+'" data-id="'+c.id+'"><div class="ch">🔥 เค้กไหม้!</div><div class="art">🔥</div><div class="cn">'+esc(c.name)+'</div><span class="cp">💨</span><div class="cv">'+c.v+'</div></div>';
+  var k=CATMAP[c.cat];
+  return '<div class="card '+extra+'" data-id="'+c.id+'" style="--cc:'+k.col+';--cl:'+k.lt+'"><div class="ch">'+k.icon+' '+k.name+'</div><div class="art">'+c.e+'</div><div class="cn">'+esc(c.name)+'</div><span class="cp">🧁</span><div class="cv">'+c.v+'</div></div>'}
+function backHTML(extra){return '<div class="card back '+(extra||'')+'"><div class="lg">🧁</div><b>เค้กป่วน</b></div>'}
+
+/* ===== เสียง (สังเคราะห์สดด้วย Web Audio) ===== */
+var AudioSys={ctx:null,set:Object.assign({bgm:true,sfx:true,bgmVol:.5,sfxVol:.8},Store.json(SK.audio,{})),
+  init:function(){try{
+    if(this.ctx){if(this.ctx.state==='suspended')this.ctx.resume();return}
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    var c=this.ctx=new AC();this.bgmG=c.createGain();this.sfxG=c.createGain();this.bgmG.gain.value=0;this.sfxG.gain.value=0;
+    this.bgmG.connect(c.destination);this.sfxG.connect(c.destination);
+    var len=c.sampleRate*2,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);for(var i=0;i<len;i++)d[i]=Math.random()*2-1;this.noise=b;
+    this.apply()}catch(e){console.warn(e)}},
+  apply:function(){Store.set(SK.audio,JSON.stringify(this.set));updateAudioUI();
+    if(!this.ctx)return;var t=this.ctx.currentTime;
+    this.bgmG.gain.setTargetAtTime(this.set.bgm?this.set.bgmVol*.3:0,t,.05);
+    this.sfxG.gain.setTargetAtTime(this.set.sfx?this.set.sfxVol:0,t,.03);
+    if(this.set.bgm)BGM.start();else BGM.stop()}};
+function mf(m){return 440*Math.pow(2,(m-69)/12)}
+function tone(f,t,d,type,vol,dest){var A=AudioSys,c=A.ctx;if(!c)return null;var o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.3,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dest||A.sfxG);o.start(t);o.stop(t+d+.05);return o}
+function noiseHit(t,d,type,freq,vol,dest,freqEnd){var A=AudioSys,c=A.ctx;if(!c)return;var n=c.createBufferSource();n.buffer=A.noise;var f=c.createBiquadFilter();f.type=type;f.frequency.setValueAtTime(freq,t);if(freqEnd)f.frequency.exponentialRampToValueAtTime(freqEnd,t+d);var g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);n.connect(f);f.connect(g);g.connect(dest||A.sfxG);n.start(t,Math.random());n.stop(t+d+.05)}
+var SFX={
+  ok:function(){return !!(AudioSys.ctx&&AudioSys.set.sfx)},t:function(){return AudioSys.ctx.currentTime+.01},
+  pop:function(){if(!this.ok())return;var t=this.t(),o=tone(420,t,.14,'sine',.4);if(o)o.frequency.exponentialRampToValueAtTime(1100,t+.09)},
+  plop:function(){if(!this.ok())return;var t=this.t(),o=tone(900,t,.22,'sine',.5);if(o)o.frequency.exponentialRampToValueAtTime(180,t+.18)},
+  ding:function(){if(!this.ok())return;var t=this.t();tone(mf(84),t,.45,'sine',.25);tone(mf(91),t+.08,.55,'sine',.2)},
+  swish:function(){if(!this.ok())return;noiseHit(this.t(),.25,'bandpass',800,.35,null,5000)},
+  click:function(){if(!this.ok())return;tone(1300,this.t(),.04,'square',.06)},
+  boing:function(){if(!this.ok())return;var t=this.t(),o=tone(180,t,.35,'sine',.4);if(o){o.frequency.exponentialRampToValueAtTime(620,t+.12);o.frequency.exponentialRampToValueAtTime(260,t+.3)}},
+  squish:function(len){if(!this.ok())return;len=len||.3;var t=this.t(),o=tone(320,t,len,'triangle',.45);if(o)o.frequency.exponentialRampToValueAtTime(90,t+len);noiseHit(t,len*.6,'bandpass',700,.25)},
+  wah:function(){if(!this.ok())return;var t=this.t();[67,66,65].forEach(function(m,i){tone(mf(m),t+i*.2,.24,'triangle',.25)});var o=tone(mf(64),t+.6,.6,'triangle',.25);if(o)o.frequency.linearRampToValueAtTime(mf(62),t+1.1)},
+  sizzle:function(){if(!this.ok())return;var t=this.t();noiseHit(t,1.1,'highpass',3500,.3,null,1500);noiseHit(t+.05,.9,'bandpass',5000,.2)},
+  oven:function(){if(!this.ok())return;var t=this.t();noiseHit(t,.45,'lowpass',2500,.3,null,400);tone(mf(88),t+.35,.5,'sine',.28);tone(mf(93),t+.42,.6,'sine',.2)},
+  fanfare:function(){if(!this.ok())return;var t=this.t();[60,64,67,72,76,79].forEach(function(m,i){tone(mf(m),t+i*.09,.3,'square',.09)});tone(mf(84),t+.6,.9,'triangle',.28);tone(mf(76),t+.6,.9,'triangle',.18)}};
+var BGM={timer:null,step:0,nextT:0,
+  MEL:[72,0,76,0,79,77,76,0,77,0,81,0,79,77,76,74,74,0,79,0,77,76,74,0,72,76,79,84,0,79,0,0,76,0,72,0,69,72,76,0,77,0,81,0,84,81,77,0,79,77,76,74,71,74,79,0,84,0,79,0,72,0,0,0],
+  CH:[[48,52,55],[53,57,60],[55,59,62],[48,52,55],[45,48,52],[53,57,60],[55,59,62],[48,52,55]],
+  start:function(){var A=AudioSys,self=this;if(!A.ctx||this.timer)return;this.nextT=A.ctx.currentTime+.1;this.timer=setInterval(function(){self.sched()},30)},
+  stop:function(){clearInterval(this.timer);this.timer=null},
+  sched:function(){var c=AudioSys.ctx,spb=60/112/2;if(this.nextT<c.currentTime-.5)this.nextT=c.currentTime+.05;while(this.nextT<c.currentTime+.15){this.play(this.step,this.nextT);this.nextT+=spb;this.step=(this.step+1)%64}},
+  play:function(st,t){var G=AudioSys.bgmG,ch=this.CH[Math.floor(st/8)],s8=st%8;
+    if(s8===0||s8===4)tone(mf(ch[0]-12),t,.25,'triangle',.55,G);
+    if(s8===2||s8===6)tone(mf(ch[2]-12),t,.2,'triangle',.4,G);
+    if(s8%2===1){ch.forEach(function(m){tone(mf(m+12),t,.09,'square',.035,G)});noiseHit(t,.04,'highpass',7000,.06,G)}
+    var m=this.MEL[st];if(m){tone(mf(m),t,.28,'sine',.28,G);tone(mf(m+12),t,.12,'sine',.06,G)}}};
+function updateAudioUI(){var s=AudioSys.set;
+  var b=q('#btnBgm'),x=q('#btnSfx');if(b)b.classList.toggle('off',!s.bgm);if(x)x.classList.toggle('off',!s.sfx);
+  var sb=q('#swBgm'),sx=q('#swSfx');if(!sb||!sx)return;
+  sb.textContent=s.bgm?'เปิด':'ปิด';sb.className='btn sm '+(s.bgm?'pink':'white');
+  sx.textContent=s.sfx?'เปิด':'ปิด';sx.className='btn sm '+(s.sfx?'pink':'white');
+  q('#volBgm').value=s.bgmVol;q('#volSfx').value=s.sfxVol}
+
+/* ===== มาสคอต ===== */
+function mascotJump(wrap){if(!wrap)return;wrap.classList.remove('jump');void wrap.offsetWidth;wrap.classList.add('jump')}
+function mascotPuff(wrap){var p=document.createElement('span');p.className='puff';p.textContent='✨';wrap.appendChild(p);setTimeout(function(){if(p.parentNode)p.parentNode.removeChild(p)},1000)}
+var sayI=0;
+function mascotSay(text){var s=q('#homeSay');if(!s)return;s.textContent=text;s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop')}
+function homeMascotTap(){var w=q('#homeMascot');AudioSys.init();mascotJump(w);mascotPuff(w);SFX.boing();setTimeout(function(){SFX.squish(.25+Math.random()*.2)},180);sayI=(sayI+1)%MASCOT_LINES.length;mascotSay(MASCOT_LINES[sayI])}
+function trackEyes(x,y){qa('.mascot-wrap.track').forEach(function(w){var p=w.querySelector('.m-pupils');if(!p)return;var r=w.getBoundingClientRect();if(!r.width)return;
+  var cx=r.left+r.width/2,cy=r.top+r.height*.74,dx=x-cx,dy=y-cy,d=Math.sqrt(dx*dx+dy*dy)||1,k=Math.min(4.5,d/30);
+  p.setAttribute('transform','translate('+(dx/d*k).toFixed(2)+' '+(dy/d*k).toFixed(2)+')')})}
+var moodT=null;
+function setMood(m,ms){var s=document.querySelector('#gMascot svg');if(!s)return;s.setAttribute('class','mascot '+m);clearTimeout(moodT);
+  if(ms)moodT=setTimeout(function(){var t=document.querySelector('#gMascot svg');if(t)t.setAttribute('class','mascot happy')},ms)}
+
+/* ===== ความจำบอท (ข้อมูลสาธารณะเท่านั้น) ===== */
+function Mem(n){this.has=[];this.lacks=[];for(var i=0;i<n;i++){this.has.push({});this.lacks.push({})}}
+Mem.prototype.see=function(e){var self=this;switch(e.k){
+  case 'give':var cat=e.cat;
+    if(e.card&&e.card.cat==='D'){this.has[e.g][cat]=Math.max(1,this.has[e.g][cat]||0);this.lacks[e.g][cat]=false}
+    else{this.has[e.r][cat]=(this.has[e.r][cat]||0)+1;this.lacks[e.r][cat]=false;this.has[e.g][cat]=Math.max(0,(this.has[e.g][cat]||0)-1)}
+    break;
+  case 'no':this.lacks[e.to][e.cat]=true;this.has[e.to][e.cat]=0;break;
+  case 'draw':this.lacks[e.p]={};break;
+  case 'poo':e.cards.forEach(function(c){self.has[e.p][c.cat]=Math.max(0,(self.has[e.p][c.cat]||0)-1)});break}};
+function pubEv(e,seat){
+  if(e.k==='draw'&&e.p!==seat&&e.card&&e.card.cat!=='D')return Object.assign({},e,{card:null});
+  if(e.k==='give'&&seat!==e.g&&seat!==e.r&&e.card&&e.card.cat!=='D')return Object.assign({},e,{card:null});
+  return e}
+function botView(s,i){return{me:i,hand:s.players[i].hand.map(function(c){return Object.assign({},c)}),counts:s.players.map(function(p){return p.hand.length}),phase:s.phase,pending:s.pending,turn:s.turn}}
+var Bot={
+  decide:function(v,mem,lvl){
+    if(v.phase==='respond'){
+      if(!v.pending||v.pending.to!==v.me)return null;
+      var m=v.hand.filter(function(c){return c.cat===v.pending.cat}).sort(function(a,b){return a.v-b.v});
+      var d=v.hand.filter(function(c){return c.cat==='D'})[0];
+      if(d&&RULES.swap&&m.length&&(lvl!=='easy'||Math.random()<.5))return{t:'respond',card:d.id};
+      return m.length?{t:'respond',card:m[0].id}:null}
+    if(v.turn!==v.me)return null;
+    if(v.phase==='draw')return{t:'draw'};
+    if(bestSet(v.hand))return{t:'poo'};
+    if(v.phase==='afterDraw')return{t:'end'};
+    if(v.phase!=='ask')return null;
+    var have={};v.hand.forEach(function(c){have[c.cat]=1});
+    var need=CATS.map(function(c){return c.k}).filter(function(k){return !have[k]});if(!need.length)need=CATS.map(function(c){return c.k});
+    var others=[];v.counts.forEach(function(n,j){if(j!==v.me)others.push(j)});
+    if(lvl==='easy'){var pool=others.filter(function(j){return v.counts[j]>0});var L=pool.length?pool:others;return{t:'ask',to:L[rnd(L.length)],cat:need[rnd(need.length)]}}
+    var forget=lvl==='normal'?.25:0,best=null,bs=-1e9;
+    need.forEach(function(cat){others.forEach(function(j){
+      var sc=v.counts[j]*4+Math.random()*(lvl==='hard'?2:8);
+      if(v.counts[j]===0)sc-=500;
+      if(Math.random()>=forget){sc+=(mem.has[j][cat]||0)*100;if(mem.lacks[j][cat])sc-=60}
+      if(sc>bs){bs=sc;best={t:'ask',to:j,cat:cat}}})});
+    return best}};
+
+/* ===== เอนจินเกม (โฮสต์เป็นผู้ตัดสิน) ===== */
+function Engine(seats,onChange){this.seats=seats;this.onChange=onChange;this.mems={};this.botT=null;this.noT=null;this.s=null;this.waitN=0;this.dead=false}
+var EP=Engine.prototype;
+EP.kindOf=function(i){var st=this.seats[i];if(!st||st.kind==='bot')return'bot';if(st.kind==='remote'&&!st.online)return'offline';return'human'};
+EP.nm=function(i){return this.s.players[i].name};
+EP.initMems=function(){var self=this;this.mems={};this.seats.forEach(function(st,i){if(st.kind!=='host')self.mems[i]=new Mem(self.s.players.length)})};
+EP.stop=function(){this.dead=true;clearTimeout(this.botT);clearTimeout(this.noT)};
+EP.start=function(){clearTimeout(this.botT);clearTimeout(this.noT);this.dead=false;
+  var deck=shuffle(buildDeck());
+  var players=this.seats.map(function(st,i){return{name:st.name,hand:[],score:0,poos:[],avatar:i%6}});
+  for(var r=0;r<RULES.deal;r++)players.forEach(function(p){p.hand.push(deck.pop())});
+  var first=rnd(players.length);
+  this.s={players:players,deck:deck,turn:first,phase:'ask',pending:null,log:[],ev:[],seq:0,over:false,results:null,turnNo:1,gameId:Date.now()+''+rnd(1000)};
+  this.initMems();
+  this.emit({k:'start'});
+  this.log('🧁 เริ่มเกม! แจกคนละ '+RULES.deal+' ใบ ในเตาอบเหลือ '+deck.length+' ใบ');
+  this.emit({k:'turn',p:first});this.log('— ตาของ '+this.nm(first)+' —','turn');
+  this.changed()};
+EP.resume=function(){var s=this.s,self=this;if(!s||s.over)return;this.dead=false;this.initMems();
+  if(s.phase==='respond'&&s.pending&&!s.players[s.pending.to].hand.some(function(c){return c.cat===s.pending.cat}))this.noT=setTimeout(function(){self.resolveNo()},1000);
+  this.tick()};
+EP.mem=function(i){return this.mems[i]||(this.mems[i]=new Mem(this.s.players.length))};
+EP.emit=function(e){var s=this.s;e.seq=++s.seq;s.ev.push(e);if(s.ev.length>40)s.ev.shift();var pub=pubEv(e,-1);for(var k in this.mems)this.mems[k].see(pub)};
+EP.log=function(t,c){this.s.log.push({t:t,c:c||''});if(this.s.log.length>200)this.s.log.shift()};
+EP.act=function(seat,a){var s=this.s;if(!s)return'ยังไม่เริ่มเกม';if(s.over)return'เกมจบแล้ว';if(!a||typeof a!=='object')return'คำสั่งไม่ถูกต้อง';
+  try{switch(a.t){
+    case 'ask':this.ask(seat,a.to,a.cat);break;
+    case 'respond':this.respond(seat,a.card);break;
+    case 'draw':this.draw(seat);break;
+    case 'poo':this.poo(seat);break;
+    case 'end':this.endBtn(seat);break;
+    default:throw new Error('คำสั่งไม่ถูกต้อง')}}
+  catch(e){return e.message}
+  this.changed();return null};
+EP.changed=function(){if(this.onChange)this.onChange();this.tick()};
+EP.ask=function(seat,to,cat){var s=this.s,self=this;
+  if(s.turn!==seat)throw new Error('ยังไม่ถึงตาคุณนะ');
+  if(s.phase!=='ask')throw new Error('ตอนนี้ยังขอการ์ดไม่ได้');
+  to=Number(to);if(!(to>=0&&to<s.players.length)||to===seat)throw new Error('เลือกคู่แข่งก่อนนะ');
+  if(!CATMAP[cat])throw new Error('เลือกหมวดการ์ดก่อนนะ');
+  s.pending={from:seat,to:to,cat:cat};s.phase='respond';
+  this.emit({k:'ask',from:seat,to:to,cat:cat});
+  this.log(this.nm(seat)+' ถาม '+this.nm(to)+': “มีการ์ด'+CATMAP[cat].icon+CATMAP[cat].name+'ไหม?”');
+  if(!s.players[to].hand.some(function(c){return c.cat===cat})){clearTimeout(this.noT);this.noT=setTimeout(function(){self.resolveNo()},1100)}};
+EP.resolveNo=function(){var s=this.s;if(this.dead||!s||s.over||s.phase!=='respond'||!s.pending)return;var p=s.pending;s.pending=null;
+  this.emit({k:'no',from:p.from,to:p.to,cat:p.cat});this.log(this.nm(p.to)+': “ไม่มี! ไปหยิบจากเตาเองนะ!” 🍳');
+  if(s.deck.length)s.phase='draw';else{this.log('เตาอบว่างเปล่า… หยิบเพิ่มไม่ได้แล้ว');this.endTurn()}
+  this.changed()};
+EP.respond=function(seat,cardId){var s=this.s;
+  if(s.phase!=='respond'||!s.pending||s.pending.to!==seat)throw new Error('ตอนนี้ไม่ต้องตอบนะ');
+  var p=s.pending,tp=s.players[p.to],idx=-1;tp.hand.forEach(function(c,i){if(c.id===cardId)idx=i});
+  if(idx<0)throw new Error('ไม่มีการ์ดใบนี้ในมือ');
+  var card=tp.hand[idx],hasCat=tp.hand.some(function(c){return c.cat===p.cat});
+  if(card.cat!==p.cat&&!(card.cat==='D'&&RULES.swap&&hasCat))throw new Error('ต้องให้การ์ดหมวดที่ถูกขอ (หรือเค้กไหม้)');
+  tp.hand.splice(idx,1);s.players[p.from].hand.push(card);s.pending=null;
+  this.emit({k:'give',g:p.to,r:p.from,card:card,cat:p.cat});
+  if(card.cat==='D'){this.log(this.nm(p.to)+' โยนเค้กไหม้ 🔥 ให้ '+this.nm(p.from)+' แทน!','dia');this.emit({k:'burnt',p:p.from,how:'given'});this.log('💨 '+this.nm(p.from)+' ได้เค้กไหม้! จบเทิร์นทันที','dia');this.endTurn()}
+  else{this.log(this.nm(p.to)+' ส่งการ์ด'+CATMAP[p.cat].icon+CATMAP[p.cat].name+' 1 ใบให้ '+this.nm(p.from)+' ✅ ขอต่อได้!','good');s.phase='ask'}};
+EP.draw=function(seat){var s=this.s;
+  if(s.turn!==seat||s.phase!=='draw')throw new Error('ตอนนี้หยิบไม่ได้นะ');
+  if(!s.deck.length){this.endTurn();return}
+  var card=s.deck.pop();s.players[seat].hand.push(card);
+  this.emit({k:'draw',p:seat,card:card});
+  if(card.cat==='D'){this.log(this.nm(seat)+' หยิบจากเตาอบได้… เค้กไหม้ 🔥!','dia');this.emit({k:'burnt',p:seat,how:'draw'});this.log('💨 '+this.nm(seat)+' จบเทิร์นทันที','dia');this.endTurn()}
+  else{this.log(this.nm(seat)+' หยิบจากเตาอบ 1 ใบ (เหลือ '+s.deck.length+')');s.phase='afterDraw'}};
+EP.poo=function(seat){var s=this.s;
+  if(s.turn!==seat)throw new Error('ยังไม่ถึงตาคุณนะ');
+  if(s.phase!=='ask'&&s.phase!=='afterDraw')throw new Error('ตอนนี้ยังอบเค้กไม่ได้');
+  var p=s.players[seat],set=bestSet(p.hand);if(!set)throw new Error('ยังสะสมไม่ครบ 5 หมวด');
+  p.hand=p.hand.filter(function(c){return set.indexOf(c)<0});var pts=set.reduce(function(a,c){return a+c.v},0);p.score+=pts;p.poos.push({cards:set,pts:pts});
+  this.emit({k:'poo',p:seat,cards:set,pts:pts});this.log('🎂 '+this.nm(seat)+' อบเค้กสำเร็จ! '+cakePhrase(set)+' +'+pts+' แต้ม','poo');
+  if(s.deck.length===0&&s.players.every(function(x){return x.hand.length===0}))this.endGame()};
+EP.endBtn=function(seat){var s=this.s;if(s.turn!==seat||s.phase!=='afterDraw')throw new Error('ตอนนี้ยังจบเทิร์นไม่ได้');this.endTurn()};
+EP.endTurn=function(){var s=this.s;s.pending=null;
+  if(s.deck.length===0){this.endGame();return}
+  s.turn=(s.turn+1)%s.players.length;s.turnNo++;s.phase='ask';
+  this.emit({k:'turn',p:s.turn});this.log('— ตาของ '+this.nm(s.turn)+' —','turn')};
+EP.endGame=function(){var s=this.s;if(s.over)return;s.over=true;s.phase='over';s.pending=null;clearTimeout(this.botT);clearTimeout(this.noT);
+  s.results=s.players.map(function(p,i){var d=p.hand.filter(function(c){return c.cat==='D'}).length;var best=p.poos.slice().sort(function(a,b){return b.pts-a.pts})[0]||null;
+    return{i:i,name:p.name,avatar:p.avatar,poo:p.score,poos:p.poos.length,d:d,pen:d*RULES.burntPts,total:p.score+d*RULES.burntPts,best:best}})
+    .sort(function(a,b){return b.total-a.total||b.poos-a.poos});
+  var top=s.results[0].total;s.results.forEach(function(r){r.win=r.total===top});
+  this.log('🏁 เตาอบว่างแล้ว! จบเกม — ผู้ชนะ: '+s.results.filter(function(r){return r.win}).map(function(r){return r.name}).join(', '),'turn');
+  this.emit({k:'over'})};
+EP.tick=function(){clearTimeout(this.botT);var s=this.s,self=this;if(this.dead||!s||s.over)return;
+  var actor;
+  if(s.phase==='respond'){if(!s.pending||!s.players[s.pending.to].hand.some(function(c){return c.cat===s.pending.cat}))return;actor=s.pending.to}
+  else actor=s.turn;
+  var k=this.kindOf(actor);if(k==='human')return;
+  var delay=k==='bot'?(s.phase==='respond'?1100:1100+rnd(600)):RULES.offlineWait;
+  this.waitN=0;this.botT=setTimeout(function(){self.botAct(actor)},delay)};
+EP.botAct=function(i){var s=this.s,self=this;if(this.dead||!s||s.over)return;
+  if(Anim.busy&&this.waitN++<30){this.botT=setTimeout(function(){self.botAct(i)},300);return}
+  var lvl=(this.seats[i]&&this.seats[i].level)||'normal';
+  var a=Bot.decide(botView(s,i),this.mem(i),lvl);if(!a)return;
+  var err=this.act(i,a);
+  if(err){console.warn('bot',err);if(s.phase==='ask'&&s.turn===i)this.act(i,{t:'ask',to:(i+1)%s.players.length,cat:CATS[rnd(5)].k})}};
+
+/* ===== แอป ===== */
+var App={mode:null,engine:null,seats:[],mySeat:0,code:null,V:null,lastSeq:0,selCat:null,selTarget:null,name:'',lobby:null,inRoom:false,overShown:false,prevHand:{},prevSlots:'',connected:true};
+function showScreen(id){qa('.screen').forEach(function(s){s.classList.toggle('active',s.id==='scr-'+id)})}
+function isScreen(id){return q('#scr-'+id).classList.contains('active')}
+function openOv(id){q('#'+id).classList.add('show')}
+function closeOv(id){q('#'+id).classList.remove('show')}
+function confirmBox(text){return new Promise(function(res){q('#cfText').innerHTML=text;openOv('ovConfirm');q('#cfYes').onclick=function(){closeOv('ovConfirm');res(true)};q('#cfNo').onclick=function(){closeOv('ovConfirm');res(false)}})}
+function viewFor(seat){var s=App.engine.s;
+  return{gameId:s.gameId,me:seat,code:App.mode==='solo'?null:App.code,mode:App.mode,
+    players:s.players.map(function(p,i){var st=App.seats[i]||{};return{name:p.name,avatar:p.avatar,count:p.hand.length,score:p.score,poos:p.poos.length,bot:st.kind==='bot',online:st.kind!=='remote'||!!st.online}}),
+    hand:s.players[seat]?s.players[seat].hand:[],deck:s.deck.length,turn:s.turn,phase:s.phase,pending:s.pending,log:s.log.slice(-90),
+    ev:s.ev.map(function(x){return pubEv(x,seat)}),over:s.over,results:s.results,turnNo:s.turnNo}}
+function pushViews(){var e=App.engine;if(!e||!e.s)return;applyView(viewFor(App.mySeat));if(App.mode==='host'){Net.broadcastState();saveHost()}}
+var lastAct={t:'',at:0};
+function sendAction(a){var now=Date.now();if(a.t===lastAct.t&&now-lastAct.at<300)return;lastAct={t:a.t,at:now};
+  SFX.click();
+  if(App.mode==='client'){if(Net.conn&&Net.conn.open){try{Net.conn.send({t:'act',a:a})}catch(e){toast('ส่งคำสั่งไม่สำเร็จ ลองอีกครั้ง')}}else toast('กำลังเชื่อมต่อใหม่… รอสักครู่นะ')}
+  else if(App.engine){var err=App.engine.act(App.mySeat,a);if(err)toast(err)}}
+function newRound(){if(App.mode==='client'||!App.engine)return;closeOv('ovResult');Anim.clear();App.engine.start()}
+
+/* ===== วาดหน้าจอ ===== */
+function applyView(v){
+  var fresh=!App.V||App.V.gameId!==v.gameId,prevTurn=App.V?App.V.turn:null;
+  App.V=v;
+  if(!isScreen('game'))showScreen('game');
+  if(fresh){App.selCat=null;App.selTarget=null;App.overShown=false;closeOv('ovResult');App.prevHand={};v.hand.forEach(function(c){App.prevHand[c.id]=1});App.prevSlots='';
+    App.lastSeq=(v.turnNo>1||v.over)?maxSeq(v.ev):0}
+  if(prevTurn!==v.turn){App.selCat=null;App.selTarget=null}
+  var evs=v.ev.filter(function(e){return e.seq>App.lastSeq});App.lastSeq=Math.max(App.lastSeq,maxSeq(v.ev));
+  render();
+  evs.forEach(function(e){Anim.push(e)});
+  if(v.over&&!App.overShown&&!evs.some(function(e){return e.k==='over'}))showResults()}
+function nmV(i){return esc(App.V.players[i].name)}
+function render(){var v=App.V;if(!v)return;renderTop(v);renderOpps(v);renderTable(v);renderBoard(v);renderActions(v);renderHand(v);renderLog(v);renderSheet(v)}
+function renderTop(v){var rc=q('#roomChip');if(v.code){rc.style.display='flex';q('#roomTxt').textContent='ห้อง '+v.code;rc.classList.toggle('bad',App.mode==='client'&&!App.connected)}else rc.style.display='none'}
+function renderOpps(v){var n=v.players.length,order=[];for(var k=1;k<n;k++)order.push((v.me+k)%n);
+  var myAsk=v.turn===v.me&&v.phase==='ask'&&!v.over;
+  if(myAsk&&order.length===1)App.selTarget=order[0];
+  q('#opps').innerHTML=order.map(function(i){var p=v.players[i],turn=v.turn===i&&!v.over;
+    var cls=['opp',turn?'turn':'',myAsk?'pickable':'',myAsk&&App.selTarget===i?'sel':'',v.pending&&v.pending.to===i?'asked':'',!p.online?'offline':''].join(' ');
+    var tag=!p.online?'<span class="otag">📴 หลุด</span>':p.bot?'<span class="otag">🤖</span>':'';
+    var fan='';for(var f=0;f<Math.min(p.count,5);f++)fan+='<i></i>';
+    return '<button class="'+cls+'" data-seat="'+i+'" style="--av:'+AVCOL[p.avatar]+'">'+(turn?'<span class="tmark">ตาเล่น</span>':'')+tag+'<div class="av">'+AV[p.avatar]+'</div><div class="on">'+esc(p.name)+'</div><div class="st"><span class="fan">'+fan+'</span>'+p.count+'<span class="sc">⭐'+p.score+'</span></div></button>'}).join('')}
+function statusText(v){var myTurn=v.turn===v.me;
+  if(v.over)return'🏁 จบเกม! เตาอบว่างแล้ว';
+  switch(v.phase){
+    case 'ask':return myTurn?'🎯 ตาคุณ! แตะคู่แข่ง + เลือกหมวด แล้วกด “ขอเลย!”':'🤔 '+nmV(v.turn)+' กำลังเลือกว่าจะขออะไร…';
+    case 'respond':var p=v.pending,c=CATMAP[p.cat];if(p.to===v.me)return'😱 '+nmV(p.from)+' ขอการ์ด'+c.icon+c.name+'จากคุณ!';if(p.from===v.me)return'🙏 รอ '+nmV(p.to)+' ตอบ… มี '+c.icon+c.name+' ไหมน้า';return nmV(p.from)+' ขอ '+c.icon+c.name+' จาก '+nmV(p.to)+'…';
+    case 'draw':return myTurn?'🍳 ขอพลาด! แตะเตาอบเพื่อหยิบ 1 ใบ':'🍳 '+nmV(v.turn)+' กำลังหยิบจากเตาอบ…';
+    case 'afterDraw':return myTurn?'🧁 หยิบแล้ว! อบเค้กได้ถ้าครบชุด หรือกดจบเทิร์น':'🧁 '+nmV(v.turn)+' กำลังตัดสินใจ…'}
+  return''}
+function renderTable(v){var t=q('#oven');if(!t.getAttribute('data-built')){t.innerHTML=ovenSVG();t.setAttribute('data-built','1')}
+  q('#deckN').textContent='เหลือ '+v.deck;
+  q('#ovenBox').classList.toggle('can-draw',v.turn===v.me&&v.phase==='draw'&&!v.over);
+  var st=q('#status');st.innerHTML=statusText(v);st.classList.toggle('me',!v.over&&(v.turn===v.me||!!(v.pending&&v.pending.to===v.me)));
+  var logs=v.log.filter(function(l){return l.c!=='turn'}),last=logs[logs.length-1];q('#ticker').textContent=last?last.t:''}
+function renderBoard(v){var me=v.players[v.me];
+  var set=CATS.map(function(c){return v.hand.filter(function(x){return x.cat===c.k}).sort(function(a,b){return b.v-a.v})[0]||null});
+  var filled=set.filter(Boolean).length,complete=filled===5,pts=complete?set.reduce(function(a,c){return a+c.v},0):0;
+  var can=complete&&v.turn===v.me&&(v.phase==='ask'||v.phase==='afterDraw')&&!v.over;
+  var prev=App.prevSlots.split(',');
+  q('#board').innerHTML='<div class="bhead"><span class="t">ถาดเค้กของฉัน</span><div class="pbar"><i style="width:'+(filled*20)+'%"></i></div><span class="score">⭐'+me.score+' · 🎂'+me.poos+'</span><span class="spacer"></span><button class="btn sm pink '+(can?'pulse':'')+'" data-act="poo" '+(can?'':'disabled')+'>🎂 อบเลย!'+(complete?' +'+pts:'')+'</button></div>'+
+  '<div class="slots">'+CATS.map(function(c,i){var x=set[i];return x?'<div class="slot full '+(prev[i]!==x.id?'newin':'')+'" style="--cc:'+c.col+';--cl:'+c.lt+'"><div class="se">'+x.e+'</div><div class="sn">'+esc(x.name)+'</div><span class="sv">'+x.v+'</span></div>':'<div class="slot" style="--cc:'+c.col+';--cl:'+c.lt+'"><span class="si">'+c.icon+'</span>'+c.name+'</div>'}).join('')+'</div>';
+  App.prevSlots=set.map(function(x){return x?x.id:''}).join(',')}
+function renderActions(v){var el=q('#actions'),myTurn=v.turn===v.me,h='';
+  if(v.over)h='<div class="wait">🏁 จบเกมแล้ว!</div><div class="overrow"><button class="btn sm white" data-act="results">ดูผล 🏆</button>'+(App.mode!=='client'?'<button class="btn sm pink" data-act="again">🔁 เล่นอีกรอบ</button>':'')+'</div>';
+  else if(myTurn&&v.phase==='ask'){var have={};v.hand.forEach(function(c){have[c.cat]=1});
+    h='<div class="cats">'+CATS.map(function(c){return '<button class="catb '+(App.selCat===c.k?'on':'')+'" data-act="cat" data-cat="'+c.k+'" style="--cc:'+c.col+'">'+(!have[c.k]?'<span class="need">ขาด</span>':'')+'<span class="ic">'+c.icon+'</span>'+c.name+'</button>'}).join('')+'</div>'+
+    '<div class="askrow"><div class="tgt">ขอจาก: '+(App.selTarget!=null?'<b>'+AV[v.players[App.selTarget].avatar]+' '+nmV(App.selTarget)+'</b>':'แตะคู่แข่งด้านบน ☝️')+'</div><button class="btn pink" data-act="ask" '+(App.selCat&&App.selTarget!=null?'':'disabled')+'>🙋 ขอเลย!</button></div>'}
+  else if(myTurn&&v.phase==='draw')h='<button class="btn big sky wide pulse" data-act="draw">🍳 หยิบจากเตาอบ!</button>';
+  else if(myTurn&&v.phase==='afterDraw')h='<button class="btn big mint wide" data-act="end">จบเทิร์น ➡️</button>';
+  else if(v.phase==='respond'&&v.pending.to===v.me)h='<div class="wait">👇 เลือกการ์ดที่จะให้ '+nmV(v.pending.from)+'</div>';
+  else if(v.phase==='respond'&&v.pending.from===v.me)h='<div class="wait">🙏 รอ '+nmV(v.pending.to)+' ตอบ<span class="dots"></span></div>';
+  else{var p=v.players[v.turn];h='<div class="wait">'+AV[p.avatar]+' '+esc(p.name)+' กำลังเล่น<span class="dots"></span></div>'}
+  el.innerHTML=h}
+function renderHand(v){var keys=CATS.map(function(c){return c.k});var order=function(k){return k==='D'?9:keys.indexOf(k)};
+  var sorted=v.hand.slice().sort(function(a,b){return order(a.cat)-order(b.cat)||b.v-a.v});
+  var best={};CATS.forEach(function(c){var x=sorted.filter(function(y){return y.cat===c.k})[0];if(x)best[x.id]=1});
+  var dup=CATS.some(function(c){return sorted.filter(function(y){return y.cat===c.k}).length>1});
+  q('#hand .hrow').innerHTML=sorted.length?sorted.map(function(c){return cardHTML(c,(App.prevHand[c.id]?'':'new ')+(dup&&best[c.id]?'top':''))}).join(''):'<div class="empty">มือว่างเปล่า… ลองขอการ์ดจากเพื่อนดูสิ! 🧁</div>';
+  App.prevHand={};v.hand.forEach(function(c){App.prevHand[c.id]=1});
+  if(window.requestAnimationFrame)requestAnimationFrame(fitHand);else fitHand()}
+function fitHand(){var h=q('#hand'),cards=Array.prototype.slice.call(h.querySelectorAll('.hrow>.card')),n=cards.length;if(n<2)return;
+  var cw=cards[0].offsetWidth,gap=6,avail=h.clientWidth-20,need=n*cw+(n-1)*gap;
+  var ov=need>avail?Math.min(cw*.6,(need-avail)/(n-1)):0;
+  cards.forEach(function(c,i){c.style.marginLeft=i?(gap-ov)+'px':'0px'})}
+function renderLog(v){var html=v.log.map(function(l){return '<li class="'+l.c+'">'+esc(l.t)+'</li>'}).join('');
+  q('#logList').innerHTML=html;q('#logBox').scrollTop=1e9;var s=q('#logSide');s.innerHTML=html;s.scrollTop=1e9}
+var sheetKey='';
+function renderSheet(v){var sh=q('#sheet');
+  var need=!v.over&&v.phase==='respond'&&v.pending&&v.pending.to===v.me&&v.hand.some(function(c){return c.cat===v.pending.cat});
+  if(!need){sh.classList.remove('show');sheetKey='';return}
+  var key=v.gameId+'|'+v.pending.from+v.pending.cat+v.hand.map(function(c){return c.id}).join();if(key===sheetKey)return;sheetKey=key;
+  var c=CATMAP[v.pending.cat],m=v.hand.filter(function(x){return x.cat===v.pending.cat}).sort(function(a,b){return a.v-b.v}),d=RULES.swap?v.hand.filter(function(x){return x.cat==='D'}):[];
+  sh.innerHTML='<h3>😱 '+nmV(v.pending.from)+' ขอการ์ด '+c.icon+c.name+'!</h3><div class="note">คุณมีการ์ดหมวดนี้ ต้องให้ 1 ใบ — แตะใบที่จะให้'+(d.length?' หรือโยน 🔥 เค้กไหม้ให้แทน (คนขอจะจบเทิร์นทันที!)':'')+'</div>'+
+  '<div class="row">'+m.map(function(x){return '<div class="pick" data-act="give" data-card="'+x.id+'">'+cardHTML(x)+'<div class="lbl">ให้ใบนี้</div></div>'}).join('')+(d.length?'<div class="pick" data-act="give" data-card="'+d[0].id+'">'+cardHTML(d[0])+'<div class="lbl">โยนเค้กไหม้ 😈</div></div>':'')+'</div>';
+  sh.classList.add('show')}
+
+/* ===== แอนิเมชัน ===== */
+function posEl(seat){if(App.V&&seat===App.V.me)return q('#hand');return document.querySelector('.opp[data-seat="'+seat+'"]')||q('#ovenBox')}
+function center(el){var r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,top:r.top}}
+function fly(fromEl,toEl,html,dur){dur=dur||700;return new Promise(function(res){if(!fromEl||!toEl||!document.body.animate){res();return}
+  var a=center(fromEl),b=center(toEl),d=document.createElement('div');d.className='fly';d.innerHTML=html;document.body.appendChild(d);
+  var dx=b.x-a.x,dy=b.y-a.y,done=false;
+  var end=function(){if(done)return;done=true;if(d.parentNode)d.parentNode.removeChild(d);res()};
+  try{var an=d.animate([{transform:'translate('+a.x+'px,'+a.y+'px) translate(-50%,-50%) scale(.6) rotate(-12deg)',opacity:.6},{transform:'translate('+(a.x+dx/2)+'px,'+(a.y+dy/2-70)+'px) translate(-50%,-50%) scale(1.2) rotate(10deg)',opacity:1,offset:.5},{transform:'translate('+b.x+'px,'+b.y+'px) translate(-50%,-50%) scale(.55)',opacity:.4}],{duration:dur,easing:'ease-in-out'});an.onfinish=end}catch(e){end()}
+  setTimeout(end,dur+300)})}
+function bubble(el,text,cls){if(!el)return;var c=center(el),b=document.createElement('div');b.className='bubble '+(cls||'');b.innerHTML=text;b.style.left=Math.min(Math.max(c.x,90),innerWidth-90)+'px';b.style.top=(el.id==='hand'?c.top+4:c.top-4)+'px';document.body.appendChild(b);setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b)},1500)}
+function banner(text,cls){var b=document.createElement('div');b.className='banner '+(cls||'');b.innerHTML=text;document.body.appendChild(b);setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b)},1000)}
+function confetti(n,set){n=n||28;set=set||['🧁','🍓','✨','🍬','🌟','🎂'];for(var i=0;i<n;i++){(function(){var s=document.createElement('span');s.className='cf';s.textContent=set[rnd(set.length)];s.style.left=Math.random()*100+'vw';s.style.animationDuration=(1.6+Math.random()*1.8)+'s';s.style.animationDelay=Math.random()*.5+'s';s.style.fontSize=(18+rnd(22))+'px';document.body.appendChild(s);setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},4200)})()}}
+function ovenBake(){var t=q('#ovenBox');t.classList.remove('baking');void t.offsetWidth;t.classList.add('baking')}
+function cakeReveal(e){return new Promise(function(res){var v=App.V,p=v.players[e.p],m=byCat(e.cards),ov=q('#reveal');
+  var scale=.78+m.S.v*.05,tiers=m.S.v<=1?1:(m.S.v<=3?2:3),wob=m.T.v>=3,aroma='';for(var i=0;i<m.M.v;i++)aroma+='<span style="left:'+(15+i*16)+'%;top:'+(4+rnd(16))+'%;animation-delay:'+(i*.25)+'s">〰</span>';
+  var cardsHtml=e.cards.map(function(c,i){return '<div style="animation:dealIn .5s '+(i*.08)+'s backwards">'+cardHTML(c)+'</div>'}).join('');
+  ov.innerHTML='<div class="rv"><h2>'+AV[p.avatar]+' '+(e.p===v.me?'คุณ':esc(p.name))+' อบเค้กสำเร็จ!</h2><div class="pwrap"><div class="bigcake '+(wob?'wob':'')+'" style="transform:scale('+scale+')">'+cakeSVG(m.C.hex,tiers,m.T.e)+'</div><div class="aroma">'+aroma+'</div></div>'+
+  '<div class="phrase">“'+esc(cakePhrase(e.cards))+'”</div><div class="pts" id="ptsN">+0</div><div class="row">'+cardsHtml+'</div><div class="tap">แตะเพื่อไปต่อ</div></div>';
+  ov.classList.add('show');SFX.oven();setTimeout(function(){SFX.plop()},300);setTimeout(function(){SFX.fanfare()},700);confetti();
+  var n=0,to=null;var it=setInterval(function(){n++;var el=q('#ptsN');if(el)el.textContent='+'+Math.min(n,e.pts);if(n>=e.pts)clearInterval(it)},60);
+  var done=function(){clearInterval(it);clearTimeout(to);ov.classList.remove('show');ov.onclick=null;res()};
+  to=setTimeout(done,Anim.q.length>3?1400:3200);ov.onclick=done})}
+function burntFx(e){return new Promise(function(res){var v=App.V,p=v.players[e.p],ov=q('#dia'),me=e.p===v.me;
+  ov.innerHTML='<div class="dv"><div class="e">🔥💨</div><h2>เค้กไหม้!!</h2><p>'+(me?'คุณ':esc(p.name))+' '+(e.how==='draw'?'หยิบเจอเค้กไหม้':'โดนโยนเค้กไหม้ใส่')+' — จบเทิร์นทันที!</p></div>';
+  ov.classList.add('show');document.body.classList.add('shake');SFX.sizzle();setTimeout(function(){SFX.wah()},450);
+  var to=null;var done=function(){clearTimeout(to);ov.classList.remove('show');document.body.classList.remove('shake');ov.onclick=null;res()};
+  to=setTimeout(done,Anim.q.length>3?900:1900);ov.onclick=done})}
+var Anim={q:[],busy:false,
+  push:function(e){this.q.push(e);this.run()},
+  run:function(){var self=this;if(this.busy)return;this.busy=true;
+    var next=function(){if(!self.q.length){self.busy=false;return}var e=self.q.shift(),p;try{p=playEv(e)}catch(x){console.warn(x)}
+      Promise.resolve(p).catch(function(x){console.warn(x)}).then(next)};
+    next()},
+  clear:function(){this.q=[]}};
+function playEv(e){var v=App.V;if(!v)return Promise.resolve();var fast=Anim.q.length>4,me=v.me;
+  switch(e.k){
+    case 'start':ovenBake();SFX.oven();banner('🧁 เริ่มเกม!');mascotJump(q('#gMascot'));return wait(fast?100:900);
+    case 'turn':if(e.p===me){banner('ตาคุณแล้ว! 🍓','me');SFX.ding();mascotJump(q('#gMascot'))}else if(!fast)banner('ตาของ '+nmV(e.p));return wait(fast?100:750);
+    case 'ask':var c=CATMAP[e.cat];bubble(posEl(e.from),(e.to===me?'คุณ':esc(v.players[e.to].name))+' มี '+c.icon+c.name+' ไหม?');SFX.pop();setMood('wow',1400);return wait(fast?200:950);
+    case 'no':bubble(posEl(e.to),'ไม่มี! ไปหยิบจากเตาเองนะ! 🍳','no');SFX.wah();setMood(e.from===me?'sad':'wow',1500);return wait(fast?200:1000);
+    case 'give':SFX.swish();return fly(posEl(e.g),posEl(e.r),e.card?cardHTML(e.card):backHTML(),fast?350:750).then(function(){if(e.r===me&&e.card&&e.card.cat!=='D'){SFX.ding();bubble(q('#hand'),'ได้การ์ดแล้ว! ✨');mascotJump(q('#gMascot'))}});
+    case 'draw':ovenBake();SFX.oven();return fly(q('#ovenBox'),posEl(e.p),e.card?cardHTML(e.card):backHTML(),fast?350:800);
+    case 'burnt':setMood('sad',2600);return burntFx(e);
+    case 'poo':setMood('happy');mascotJump(q('#gMascot'));return cakeReveal(e);
+    case 'over':SFX.fanfare();confetti(40,['🏆','🧁','🎂','✨']);showResults();return Promise.resolve()}
+  return Promise.resolve()}
+
+/* ===== สรุปผล ===== */
+function showResults(){var v=App.V;if(!v||!v.results)return;App.overShown=true;
+  var medals=['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣'],winners=v.results.filter(function(r){return r.win}),iWin=winners.some(function(r){return r.i===v.me});
+  var h='<div class="res-m mascot-wrap">'+mascotSVG(iWin?'happy':'sad',iWin?'king':'')+'</div><div style="text-align:center;font-size:20px;font-weight:700;margin-bottom:6px">'+(iWin?'🎉 คุณคือราชาเชฟขนมหวาน! 🎉':'👑 ผู้ชนะ: '+winners.map(function(r){return esc(r.name)}).join(', '))+'</div>'+
+  '<table class="restbl"><tr><th></th><th>ผู้เล่น</th><th>เค้กที่อบ</th><th>เค้กไหม้</th><th style="text-align:right">รวม</th></tr>';
+  v.results.forEach(function(r,k){h+='<tr class="'+(r.win?'win':'')+'"><td>'+(r.win?'🏆':medals[k])+'</td><td><b>'+AV[r.avatar]+' '+esc(r.name)+'</b>'+(r.i===v.me?' (คุณ)':'')+(r.best?'<div class="mini">เค้กเด็ดสุด: +'+r.best.pts+'</div>':'')+'</td><td>🎂×'+r.poos+'<div class="mini">'+r.poo+' แต้ม</div></td><td>🔥×'+r.d+'<div class="mini">'+r.pen+' แต้ม</div></td><td>'+r.total+'</td></tr>'});
+  h+='</table>';
+  var bw=v.results.filter(function(r){return r.best}).sort(function(a,b){return b.best.pts-a.best.pts})[0];
+  if(bw)h+='<div class="rulebox" style="margin-top:8px">🎂 เค้กในตำนาน (+'+bw.best.pts+'): “'+esc(cakePhrase(bw.best.cards))+'”</div>';
+  q('#resBody').innerHTML=h;
+  q('#resFoot').innerHTML=(App.mode==='client'?'<span class="note" style="margin-right:auto">รอโฮสต์เริ่มรอบใหม่…</span>':'<button class="btn sm pink" id="resAgain">🔁 เล่นอีกรอบ</button>')+'<button class="btn sm white" id="resHome">🏠 หน้าแรก</button><button class="btn sm white" id="resClose">ดูโต๊ะ</button>';
+  openOv('ovResult');
+  q('#resClose').onclick=function(){closeOv('ovResult')};
+  q('#resHome').onclick=function(){leaveGame(false)};
+  var ag=q('#resAgain');if(ag)ag.onclick=newRound}
+
+/* ===== เครือข่าย (PeerJS / WebRTC) ===== */
+var PEER_SRC=['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'];
+var peerLoad=null;
+function loadPeer(){if(window.Peer)return Promise.resolve(true);if(peerLoad)return peerLoad;
+  peerLoad=new Promise(function(res){var i=0;var next=function(){if(i>=PEER_SRC.length){peerLoad=null;res(false);return}var s=document.createElement('script');s.src=PEER_SRC[i++];s.onload=function(){res(!!window.Peer)};s.onerror=function(){if(s.parentNode)s.parentNode.removeChild(s);next()};document.head.appendChild(s)};next()});
+  return peerLoad}
+var PREFIX='cakechaos-th-v1-',CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function genCode(){var s='';for(var i=0;i<5;i++)s+=CODE_CH[rnd(CODE_CH.length)];return s}
+/* ถ้ามีบริการ TURN (เช่น Metered / Twilio) ใส่เพิ่มในรายการนี้ เพื่อให้เชื่อมข้ามเครือข่ายที่เข้มงวดได้ */
+var PEER_OPTS={debug:1,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'}]}};
+function setNetStatus(t){var el=q('#lbStatus');if(el)el.textContent=t}
+function setConn(ok){App.connected=ok;if(App.V)renderTop(App.V)}
+function roomLink(){return location.href.split(/[?#]/)[0]+'?room='+App.code}
+var NETERR=['network','server-error','socket-error','socket-closed'];
+var Net={peer:null,conn:null,pingT:null,retryT:null,watchT:null,lastMsg:0,tries:0,
+  destroy:function(){clearInterval(this.pingT);clearInterval(this.watchT);clearTimeout(this.retryT);
+    if(App.mode==='host')App.seats.forEach(function(s){if(s.conn){try{s.conn.send({t:'closed'});s.conn.close()}catch(e){}}});
+    try{if(this.conn)this.conn.close()}catch(e){}try{if(this.peer)this.peer.destroy()}catch(e){}this.peer=null;this.conn=null},
+  hostOpen:function(code,restoring){var self=this;
+    var go=function(){
+      if(App.mode!=='host')return;
+      clearInterval(self.pingT);try{if(self.peer)self.peer.destroy()}catch(e){}
+      App.code=code;setNetStatus('กำลังเปิดห้อง…');renderLobby();
+      var peer=self.peer=new window.Peer(PREFIX+code,PEER_OPTS);
+      peer.on('open',function(){self.tries=0;setNetStatus('ห้องพร้อมแล้ว ✅ ส่งรหัสหรือลิงก์ให้เพื่อนได้เลย');if(App.engine&&App.engine.s)pushViews();else{renderLobby();saveHost()}});
+      peer.on('connection',function(c){self.hostConn(c)});
+      peer.on('disconnected',function(){if(self.peer!==peer)return;setNetStatus('หลุดจากเซิร์ฟเวอร์จับคู่ กำลังต่อใหม่…');setTimeout(function(){try{if(!peer.destroyed)peer.reconnect()}catch(e){}},1500)});
+      peer.on('error',function(e){if(self.peer!==peer)return;
+        if(e.type==='unavailable-id'){if(restoring&&self.tries++<12){setNetStatus('รอเปิดห้องเดิมอีกครั้ง…');setTimeout(function(){if(App.mode==='host')self.hostOpen(code,true)},3000)}else if(!restoring)self.hostOpen(genCode(),false);else setNetStatus('❌ เปิดห้องเดิมไม่ได้ ลองสร้างห้องใหม่')}
+        else if(NETERR.indexOf(e.type)>=0)setNetStatus('เชื่อมต่อเซิร์ฟเวอร์จับคู่ไม่ได้ กำลังลองใหม่…');
+        else console.warn(e)});
+      self.pingT=setInterval(function(){self.hostPing()},4000)};
+    if(window.Peer){go();return}
+    setNetStatus('กำลังโหลดระบบออนไลน์…');
+    loadPeer().then(function(ok){if(ok)go();else{setNetStatus('❌ โหลดระบบออนไลน์ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่');toast('โหลดระบบออนไลน์ไม่สำเร็จ')}})},
+  hostConn:function(c){var self=this;c.last=Date.now();c.on('data',function(d){self.hostData(c,d)});c.on('close',function(){self.hostDrop(c)});c.on('error',function(){self.hostDrop(c)})},
+  reindex:function(){App.seats.forEach(function(s,i){if(s.conn)s.conn.seat=i})},
+  hostData:function(c,d){c.last=Date.now();if(!d||typeof d!=='object')return;
+    if(d.t==='pong')return;
+    if(d.t==='hello'){var name=cleanName(d.name);if(!name){c.send({t:'err',msg:'กรุณาใส่ชื่อ',fatal:true});return}
+      var started=!!(App.engine&&App.engine.s),idx=-1;App.seats.forEach(function(s,i){if(s.name.toLowerCase()===name.toLowerCase())idx=i});
+      if(idx>=0){var st=App.seats[idx];
+        if(st.kind!=='remote'){c.send({t:'err',msg:'ชื่อนี้ถูกใช้แล้ว ลองชื่ออื่นนะ',fatal:true});return}
+        if(st.online&&st.conn&&st.conn.open&&st.cid!==d.cid){c.send({t:'err',msg:'มีผู้เล่นชื่อนี้ออนไลน์อยู่แล้ว',fatal:true});return}
+        if(st.conn&&st.conn!==c){var old=st.conn;old._dropped=true;try{old.close()}catch(e){}}}
+      else{if(started){c.send({t:'err',msg:'เกมเริ่มไปแล้ว — ถ้าจะกลับเข้าห้อง ต้องใช้ชื่อเดิมนะ',fatal:true});return}
+        if(App.seats.length>=6){c.send({t:'err',msg:'ห้องเต็มแล้ว (6 คน)',fatal:true});return}
+        App.seats.push({name:name,kind:'remote'});idx=App.seats.length-1}
+      var st2=App.seats[idx];st2.conn=c;st2.online=true;st2.cid=d.cid;c.seat=idx;
+      c.send({t:'welcome',seat:idx,code:App.code});
+      if(started){toast('📶 '+name+' เข้าห้องแล้ว');App.engine.tick();pushViews()}else this.broadcastLobby();
+      return}
+    if(d.t==='act'){if(c.seat==null||!App.seats[c.seat]||App.seats[c.seat].conn!==c)return;
+      var err=App.engine?App.engine.act(c.seat,d.a):'ยังไม่เริ่มเกม';if(err){try{c.send({t:'err',msg:err})}catch(e){}}}},
+  hostDrop:function(c){if(c._dropped)return;c._dropped=true;var i=c.seat;if(i==null||!App.seats[i]||App.seats[i].conn!==c)return;var st=App.seats[i];st.online=false;st.conn=null;
+    if(App.engine&&App.engine.s){toast('📴 '+st.name+' หลุดการเชื่อมต่อ (กลับเข้ามาใหม่ได้)');App.engine.tick();pushViews()}
+    else{App.seats.splice(i,1);this.reindex();this.broadcastLobby()}},
+  hostPing:function(){var self=this;App.seats.forEach(function(s){var c=s.conn;if(!c)return;if(Date.now()-c.last>15000){try{c.close()}catch(e){}self.hostDrop(c)}else{try{c.send({t:'ping'})}catch(e){}}})},
+  broadcastLobby:function(){var seats=App.seats.map(function(s){return{name:s.name,kind:s.kind,online:s.kind!=='remote'||!!s.online}});
+    App.seats.forEach(function(s,i){if(s.conn&&s.conn.open){try{s.conn.send({t:'lobby',code:App.code,seats:seats,you:i})}catch(e){}}});renderLobby();saveHost()},
+  broadcastState:function(){App.seats.forEach(function(s,i){if(s.kind==='remote'&&s.conn&&s.conn.open){try{s.conn.send({t:'state',v:viewFor(i)})}catch(e){}}})},
+  clientOpen:function(name,code){var self=this;this.destroy();App.code=code;App.name=name;App.inRoom=false;
+    var go=function(){if(App.mode!=='client')return;
+      setNetStatus('กำลังค้นหาห้อง…');self.makeClientPeer();
+      self.watchT=setInterval(function(){if(App.inRoom&&self.conn&&Date.now()-self.lastMsg>15000){var c=self.conn;self.conn=null;try{c.close()}catch(e){}setConn(false);self.scheduleReconnect()}},5000)};
+    if(window.Peer){go();return}
+    setNetStatus('กำลังโหลดระบบออนไลน์…');
+    loadPeer().then(function(ok){if(ok)go();else{setNetStatus('❌ โหลดระบบออนไลน์ไม่สำเร็จ');toast('โหลดระบบออนไลน์ไม่สำเร็จ')}})},
+  makeClientPeer:function(){var self=this,p=this.peer=new window.Peer(PEER_OPTS);
+    p.on('open',function(){self.clientConnect()});
+    p.on('disconnected',function(){setTimeout(function(){try{if(!p.destroyed)p.reconnect()}catch(e){}},1500)});
+    p.on('error',function(e){if(self.peer!==p)return;
+      if(e.type==='peer-unavailable'){if(App.inRoom){setConn(false);self.scheduleReconnect()}else{toast('ไม่พบห้อง '+App.code+' หรือโฮสต์ออฟไลน์อยู่',3000);setNetStatus('❌ ไม่พบห้อง ตรวจรหัสอีกครั้ง')}}
+      else if(NETERR.indexOf(e.type)>=0){setConn(false);self.scheduleReconnect()}
+      else console.warn(e)})},
+  clientConnect:function(){var self=this;if(!this.peer||this.peer.destroyed)return;var c=this.conn=this.peer.connect(PREFIX+App.code,{reliable:true});
+    c.on('open',function(){self.lastMsg=Date.now();c.send({t:'hello',name:App.name,cid:CID})});
+    c.on('data',function(d){if(self.conn===c)self.clientData(d)});
+    c.on('close',function(){if(self.conn===c){self.conn=null;if(App.inRoom){setConn(false);toast('หลุดการเชื่อมต่อ กำลังต่อใหม่…');self.scheduleReconnect()}}})},
+  scheduleReconnect:function(){var self=this;clearTimeout(this.retryT);this.retryT=setTimeout(function(){if(App.mode!=='client')return;
+    if(!self.peer||self.peer.destroyed){self.makeClientPeer();return}
+    if(self.peer.disconnected){try{self.peer.reconnect()}catch(e){}setTimeout(function(){self.clientConnect()},1200);return}
+    self.clientConnect()},2500)},
+  clientData:function(d){this.lastMsg=Date.now();if(!d)return;switch(d.t){
+    case 'ping':try{this.conn.send({t:'pong'})}catch(e){}break;
+    case 'welcome':App.inRoom=true;App.mySeat=d.seat;setConn(true);setNetStatus('เข้าห้องแล้ว ✅');Store.set(SK.session,JSON.stringify({name:App.name,code:App.code,t:Date.now()}));break;
+    case 'lobby':App.lobby=d;App.mySeat=d.you;if(!App.V){showScreen('lobby');renderLobby()}break;
+    case 'state':setConn(true);applyView(d.v);break;
+    case 'err':toast(d.msg,3000);if(d.fatal&&!App.inRoom){this.destroy();App.mode=null;showScreen('online')}break;
+    case 'closed':toast('โฮสต์ปิดห้องแล้ว',3000);Store.del(SK.session);leaveGame(false);break}}};
+function saveHost(){if(App.mode!=='host')return;try{Store.set(SK.host,JSON.stringify({code:App.code,seats:App.seats.map(function(s){return{name:s.name,kind:s.kind,level:s.level,cid:s.cid}}),state:App.engine?App.engine.s:null,t:Date.now()}))}catch(e){}}
+function renderLobby(){if(!App.code)return;q('#lbCode').innerHTML=App.code.split('').map(function(c){return '<span>'+c+'</span>'}).join('');
+  var isHost=App.mode==='host',seats=isHost?App.seats.map(function(s){return{name:s.name,kind:s.kind,online:s.kind!=='remote'||!!s.online}}):(App.lobby?App.lobby.seats:[]);
+  q('#lbN').textContent=seats.length;
+  q('#lbList').innerHTML=seats.map(function(s,i){return '<li><span class="av" style="background:'+AVCOL[i%6]+'">'+AV[i%6]+'</span>'+esc(s.name)+((isHost&&i===0)||(!isHost&&i===App.mySeat)?'&nbsp;<small>(คุณ)</small>':'')+'<span class="st">'+(s.kind==='host'?'👑 โฮสต์':s.kind==='bot'?'🤖 บอท':s.online?'🟢 พร้อม':'📴 หลุด')+'</span>'+(isHost&&s.kind==='bot'?'<button class="ibtn" data-rmbot="'+i+'" style="width:30px;height:30px">✕</button>':'')+'</li>'}).join('');
+  q('#lbHost').style.display=isHost?'block':'none';q('#lbWait').style.display=isHost?'none':'block';
+  if(isHost){q('#lbStart').disabled=seats.length<2;q('#lbAddBot').disabled=seats.length>=6}}
+
+/* ===== ขั้นตอนหลัก ===== */
+function segVal(id){var b=document.querySelector('#'+id+' .on');return b?b.getAttribute('data-v'):null}
+function startSolo(){var name=cleanName(q('#soloName').value)||'ฉันเอง';Store.set(SK.name,name);
+  var n=Number(segVal('soloCount')||4),lvl=segVal('soloLvl')||'normal';
+  if(App.engine)App.engine.stop();Anim.clear();
+  App.mode='solo';App.code=null;App.mySeat=0;App.V=null;var bn=shuffle(BOTNAMES.slice());
+  App.seats=[{name:name,kind:'host'}];for(var i=1;i<n;i++)App.seats.push({name:bn[i-1],kind:'bot',level:lvl});
+  App.engine=new Engine(App.seats,pushViews);App.engine.start()}
+function createRoom(){var name=cleanName(q('#onName').value);if(!name){toast('ใส่ชื่อก่อนนะ');return}Store.set(SK.name,name);
+  if(location.protocol==='file:')toast('⚠️ เปิดจากไฟล์ในเครื่อง ลิงก์ห้องอาจใช้ไม่ได้ ให้เพื่อนกรอกรหัสห้องแทน',4500);
+  App.mode='host';App.mySeat=0;App.V=null;App.engine=null;App.seats=[{name:name,kind:'host',online:true}];showScreen('lobby');Net.tries=0;Net.hostOpen(genCode(),false)}
+function joinRoom(name,code){name=cleanName(name);code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(!name){toast('ใส่ชื่อก่อนนะ');return}if(code.length!==5){toast('รหัสห้องต้องมี 5 ตัว');return}
+  Store.set(SK.name,name);App.mode='client';App.V=null;App.lobby=null;App.engine=null;App.code=code;App.mySeat=0;
+  showScreen('lobby');renderLobby();Net.clientOpen(name,code)}
+function restoreHost(){var d=Store.json(SK.host,null);if(!d)return;
+  App.mode='host';App.mySeat=0;App.V=null;App.seats=d.seats.map(function(s){return Object.assign({},s,{online:s.kind!=='remote',conn:null})});App.code=d.code;
+  if(d.state){App.engine=new Engine(App.seats,pushViews);App.engine.s=d.state;Net.tries=0;Net.hostOpen(d.code,true);pushViews();App.engine.resume();toast('กู้ห้องแล้ว รอเพื่อนกลับเข้ามา…')}
+  else{App.engine=null;App.seats=App.seats.filter(function(s){return s.kind!=='remote'});showScreen('lobby');Net.tries=0;Net.hostOpen(d.code,true)}}
+function leaveGame(ask){
+  var doLeave=function(){
+    if(App.engine)App.engine.stop();Anim.clear();
+    if(App.mode==='host')Store.del(SK.host);
+    if(App.mode==='client'&&ask)Store.del(SK.session);
+    Net.destroy();Object.assign(App,{mode:null,engine:null,V:null,seats:[],inRoom:false,lobby:null,code:null});
+    qa('.ov').forEach(function(o){o.classList.remove('show')});q('#sheet').classList.remove('show');sheetKey='';document.body.classList.remove('shake');
+    safeReplaceUrl();refreshHome();showScreen('home')};
+  if(ask&&!(App.V&&App.V.over)&&(App.engine||App.mode==='client'||App.mode==='host')){
+    var msg=App.mode==='host'?'ถ้าโฮสต์ออก ห้องจะปิดสำหรับทุกคน':App.mode==='client'?'ออกจากห้องนี้ใช่ไหม? (กลับเข้ามาใหม่ได้ด้วยชื่อเดิม)':'ออกจากเกมนี้ใช่ไหม?';
+    confirmBox(msg).then(function(ok){if(ok)doLeave()});return}
+  doLeave()}
+function refreshHome(){var h=Store.json(SK.host,null),r=q('#btnResume');
+  if(h&&Date.now()-h.t<3*3600e3&&!(h.state&&h.state.over)){r.style.display='flex';q('#resumeTxt').textContent='ห้อง '+h.code+' · คุณเป็นโฮสต์'}else r.style.display='none';
+  var s=Store.json(SK.session,null),j=q('#btnRejoin');
+  if(s&&Date.now()-s.t<3*3600e3){j.style.display='flex';q('#rejoinTxt').textContent='ห้อง '+s.code+' · ชื่อ “'+s.name+'”'}else j.style.display='none'}
+function copyLink(){if(!App.code)return;var l=roomLink();
+  var fallback=function(){toast('รหัสห้อง: '+App.code+' · ลิงก์: '+l,6000)};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(l).then(function(){toast('คัดลอกลิงก์แล้ว! 📋')},fallback);else fallback()}catch(e){fallback()}}
+
+/* ===== วิธีเล่น ===== */
+var tutI=0;
+function openTut(){tutI=0;showTut();openOv('ovTut')}
+function showTut(){var pages=qa('.tut-page');pages.forEach(function(p,i){p.classList.toggle('on',i===tutI)});q('#tutDots').innerHTML=pages.map(function(_,i){return '<i class="'+(i===tutI?'on':'')+'"></i>'}).join('');
+  q('#tutPrev').disabled=tutI===0;q('#tutNext').textContent=tutI===pages.length-1?'เข้าใจแล้ว! 👍':'ถัดไป ▶';q('#tutBody').scrollTop=0}
+function buildGallery(){var deck=buildDeck(),h='';
+  CATS.forEach(function(c){h+='<h4>'+c.icon+' '+c.name+' (11 ใบ)</h4><div class="grid">'+deck.filter(function(x){return x.cat===c.k}).map(function(x){return cardHTML(x,'sm')}).join('')+'</div>'});
+  h+='<h4>🔥 เค้กไหม้ ('+BURNT_COUNT+' ใบ, ใบละ '+RULES.burntPts+')</h4><div class="grid">'+cardHTML(deck.filter(function(x){return x.cat==='D'})[0],'sm')+'</div><p class="note">รวม '+deck.length+' ใบ</p>';
+  q('#gallery').innerHTML=h}
+
+/* ===== ผูกปุ่ม (ทำก่อนวาดของตกแต่ง เพื่อให้ปุ่มทำงานเสมอ) ===== */
+function bind(sel,fn){var el=q(sel);if(el)el.addEventListener('click',fn)}
+function bindAll(){
+  document.addEventListener('pointerdown',function(){AudioSys.init()},true);
+  document.addEventListener('touchstart',function(){AudioSys.init()},{capture:true,passive:true});
+  document.addEventListener('pointermove',function(e){trackEyes(e.clientX,e.clientY)},{passive:true});
+  document.addEventListener('click',function(e){
+    var tg=e.target;if(!tg||!tg.closest)return;
+    var go=tg.closest('[data-go]');if(go){SFX.click();showScreen(go.getAttribute('data-go'));return}
+    var cl=tg.closest('[data-close]');if(cl){cl.closest('.ov').classList.remove('show');return}
+    if(tg.classList.contains('ov')&&['ovTut','ovSound','ovLog','ovMenu'].indexOf(tg.id)>=0){tg.classList.remove('show');return}
+    var rb=tg.closest('[data-rmbot]');if(rb){App.seats.splice(Number(rb.getAttribute('data-rmbot')),1);Net.reindex();Net.broadcastLobby();return}
+    var opp=tg.closest('.opp');
+    if(opp&&App.V){var v=App.V,i=Number(opp.getAttribute('data-seat'));
+      if(v.turn===v.me&&v.phase==='ask'&&!v.over){App.selTarget=i;SFX.pop();render()}
+      else{var p=v.players[i];toast(p.name+': การ์ดในมือ '+p.count+' ใบ · '+p.score+' แต้ม · อบเค้ก '+p.poos+' ครั้ง')}
+      return}
+    var a=tg.closest('[data-act]');if(!a)return;
+    switch(a.getAttribute('data-act')){
+      case 'cat':App.selCat=a.getAttribute('data-cat');SFX.click();render();break;
+      case 'ask':if(App.selCat&&App.selTarget!=null){var cat=App.selCat;App.selCat=null;sendAction({t:'ask',to:App.selTarget,cat:cat})}break;
+      case 'draw':sendAction({t:'draw'});break;
+      case 'end':sendAction({t:'end'});break;
+      case 'poo':sendAction({t:'poo'});break;
+      case 'give':q('#sheet').classList.remove('show');sheetKey='';sendAction({t:'respond',card:a.getAttribute('data-card')});break;
+      case 'results':showResults();break;
+      case 'again':newRound();break}});
+  bind('#ovenBox',function(){var v=App.V;if(v&&v.turn===v.me&&v.phase==='draw'&&!v.over)sendAction({t:'draw'})});
+  bind('#homeMascot',homeMascotTap);
+  bind('#gMascot',function(){mascotJump(q('#gMascot'));SFX.boing()});
+  bind('#lbMascot',function(){mascotJump(q('#lbMascot'));SFX.squish(.3)});
+  bind('#tutMascot',function(){mascotJump(q('#tutMascot'));SFX.boing()});
+  bind('#btnSolo',function(){SFX.click();q('#soloName').value=Store.get(SK.name)||'';showScreen('solo')});
+  bind('#btnOnline',function(){SFX.click();q('#onName').value=Store.get(SK.name)||'';showScreen('online');loadPeer()});
+  bind('#btnTut',function(){openTut()});
+  bind('#btnSound',function(){updateAudioUI();openOv('ovSound')});
+  bind('#btnResume',function(){restoreHost()});
+  bind('#btnRejoin',function(){var s=Store.json(SK.session,null);if(s)joinRoom(s.name,s.code)});
+  qa('.seg').forEach(function(sg){sg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;Array.prototype.forEach.call(sg.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});SFX.click()})});
+  bind('#soloStart',function(){startSolo()});
+  q('#soloName').addEventListener('keydown',function(e){if(e.key==='Enter')startSolo()});
+  bind('#tabCreate',function(){q('#tabCreate').classList.add('on');q('#tabJoin').classList.remove('on');q('#createBox').style.display='block';q('#joinBox').style.display='none'});
+  bind('#tabJoin',function(){q('#tabJoin').classList.add('on');q('#tabCreate').classList.remove('on');q('#createBox').style.display='none';q('#joinBox').style.display='block'});
+  q('#onCode').addEventListener('input',function(e){e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5)});
+  q('#onCode').addEventListener('keydown',function(e){if(e.key==='Enter')joinRoom(q('#onName').value,q('#onCode').value)});
+  bind('#onCreate',function(){createRoom()});
+  bind('#onJoin',function(){joinRoom(q('#onName').value,q('#onCode').value)});
+  bind('#lbCopy',function(){copyLink()});
+  bind('#lbShare',function(){var l=roomLink();if(navigator.share){navigator.share({title:'มาเล่น เค้กป่วน กัน!',text:'เข้าห้อง '+App.code+' มาแข่งอบเค้กกัน! 🧁',url:l}).catch(function(){})}else copyLink()});
+  bind('#lbAddBot',function(){if(App.seats.length>=6)return;var used={};App.seats.forEach(function(s){used[s.name]=1});var bn=shuffle(BOTNAMES.slice()).filter(function(b){return !used[b]})[0]||('บอท'+App.seats.length);App.seats.push({name:bn,kind:'bot',level:'normal'});Net.broadcastLobby()});
+  bind('#lbStart',function(){if(App.seats.length<2)return;Anim.clear();App.engine=new Engine(App.seats,pushViews);App.engine.start()});
+  bind('#lbLeave',function(){leaveGame(true)});
+  bind('#roomChip',function(){copyLink()});
+  bind('#btnLog',function(){openOv('ovLog');q('#logBox').scrollTop=1e9});
+  bind('#btnBgm',function(){AudioSys.init();AudioSys.set.bgm=!AudioSys.set.bgm;AudioSys.apply()});
+  bind('#btnSfx',function(){AudioSys.init();AudioSys.set.sfx=!AudioSys.set.sfx;AudioSys.apply();SFX.pop()});
+  bind('#btnMenu',function(){q('#mCopy').style.display=App.code&&App.mode!=='solo'?'flex':'none';openOv('ovMenu')});
+  bind('#mTut',function(){closeOv('ovMenu');openTut()});
+  bind('#mSound',function(){closeOv('ovMenu');updateAudioUI();openOv('ovSound')});
+  bind('#mCopy',function(){copyLink();closeOv('ovMenu')});
+  bind('#mLeave',function(){closeOv('ovMenu');leaveGame(true)});
+  bind('#swBgm',function(){AudioSys.init();AudioSys.set.bgm=!AudioSys.set.bgm;AudioSys.apply()});
+  bind('#swSfx',function(){AudioSys.init();AudioSys.set.sfx=!AudioSys.set.sfx;AudioSys.apply()});
+  q('#volBgm').addEventListener('input',function(e){AudioSys.set.bgmVol=Number(e.target.value);AudioSys.apply()});
+  q('#volSfx').addEventListener('input',function(e){AudioSys.set.sfxVol=Number(e.target.value);AudioSys.apply()});
+  bind('#testSfx',function(){AudioSys.init();setTimeout(function(){SFX.oven()},30)});
+  bind('#tutPrev',function(){if(tutI>0){tutI--;showTut()}});
+  bind('#tutNext',function(){var n=qa('.tut-page').length;if(tutI<n-1){tutI++;showTut()}else closeOv('ovTut')});
+  window.addEventListener('resize',function(){if(App.V)fitHand()});
+  window.addEventListener('beforeunload',function(){if(App.mode==='host'&&App.engine&&App.engine.s&&!App.engine.s.over)saveHost()});
+}
+function safe(fn){try{fn()}catch(e){console.warn(e)}}
+
+/* ===== เริ่มต้น ===== */
+bindAll();
+var bw=q('#bootWarn');if(bw&&bw.parentNode)bw.parentNode.removeChild(bw);
+window.onerror=null;
+safe(loadFonts);
+safe(function(){q('#homeOven').innerHTML=ovenSVG()});
+safe(function(){q('#homeMascot').innerHTML=mascotSVG('happy');q('#gMascot').innerHTML=mascotSVG('happy');q('#tutMascot').innerHTML=mascotSVG('happy');q('#lbMascot').innerHTML=mascotSVG('happy')});
+safe(function(){var bb=q('#bubbles'),set=['🍓','🧁','🍬','✨','🍒','🍪'];for(var i=0;i<10;i++){var s=document.createElement('span');s.textContent=set[rnd(set.length)];s.style.cssText='left:'+rnd(100)+'vw;animation-delay:'+(-Math.random()*12)+'s;animation-duration:'+(10+Math.random()*8)+'s';bb.appendChild(s)}});
+safe(buildGallery);safe(updateAudioUI);safe(refreshHome);
+setInterval(function(){if(isScreen('home')){sayI=(sayI+1)%MASCOT_LINES.length;mascotSay(MASCOT_LINES[sayI])}},5000);
+safe(function(){var m=/[?&]room=([A-Za-z0-9]{5})/.exec(location.search);if(m){q('#onName').value=Store.get(SK.name)||'';q('#tabJoin').click();q('#onCode').value=m[1].toUpperCase();showScreen('online');loadPeer();setTimeout(function(){q('#onName').focus()},200)}});
+window.addEventListener('error',function(e){if(e&&e.filename&&e.filename.indexOf('extension')>=0)return;console.error(e.error||e.message)});
+})();
+</script>
+</body>
+</html>
